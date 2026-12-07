@@ -14,6 +14,11 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
     <style>
         [x-cloak] { display: none !important; }
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
     </style>
     <script>
 
@@ -37,7 +42,7 @@
         }
     </script>
 </head>
-<body class="bg-slate-100 font-sans text-slate-800 flex min-h-screen" x-data="{ mobileSidebarOpen: false }">
+<body class="bg-slate-100 font-sans text-slate-800 flex min-h-screen" x-data="{ mobileSidebarOpen: false }" @keydown.escape.window="mobileSidebarOpen = false">
 
     <!-- Mobile Sidebar Drawer Backdrop & Slide-over -->
     <div x-cloak x-show="mobileSidebarOpen" class="fixed inset-0 z-50 md:hidden flex" role="dialog" aria-modal="true">
@@ -60,7 +65,7 @@
              x-transition:leave="transition ease-in-out duration-300 transform"
              x-transition:leave-start="translate-x-0"
              x-transition:leave-end="-translate-x-full"
-             class="relative flex-1 flex flex-col max-w-xs w-full bg-slate-900 text-slate-300 z-10 shadow-2xl">
+             class="relative flex-1 flex flex-col max-w-[280px] sm:max-w-xs w-full h-full max-h-screen bg-slate-900 text-slate-300 z-10 shadow-2xl overflow-hidden">
              
             <!-- Mobile Drawer Header -->
             <div class="h-16 flex items-center justify-between px-5 bg-slate-950 border-b border-slate-800">
@@ -357,49 +362,49 @@
     <!-- Main Content Area -->
     <div class="flex-grow flex flex-col min-w-0">
         <!-- Top header -->
-        <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30 shadow-sm">
-            <div class="flex items-center space-x-3">
+        <header class="h-14 sm:h-16 bg-white border-b border-slate-200 px-3.5 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0 flex-1">
                 <!-- Mobile Hamburger Toggle Button -->
-                <button @click="mobileSidebarOpen = true" type="button" class="md:hidden p-2 -ml-1 text-slate-700 hover:text-slate-950 hover:bg-slate-100 rounded-xl transition focus:outline-none" aria-label="মেনু খুলুন">
+                <button @click="mobileSidebarOpen = true" type="button" class="md:hidden p-2 -ml-1 text-slate-700 hover:text-slate-950 hover:bg-slate-100 rounded-xl transition focus:outline-none flex-shrink-0" aria-label="মেনু খুলুন">
                     <i class="fa-solid fa-bars text-lg"></i>
                 </button>
 
-                <a href="{{ route('admin.dashboard') }}" class="md:hidden">
+                <a href="{{ route('admin.dashboard') }}" class="md:hidden flex-shrink-0">
                     <img src="{{ $siteLogo }}" class="h-8 w-8 object-contain rounded-full bg-white border border-slate-200 p-0.5">
                 </a>
-                <h1 class="text-sm sm:text-base font-bold text-slate-800 truncate">@yield('page_title', 'ড্যাশবোর্ড')</h1>
+                <h1 class="text-xs sm:text-base font-bold text-slate-800 truncate">@yield('page_title', 'ড্যাশবোর্ড')</h1>
             </div>
-            <div class="flex items-center space-x-4">
-                <a href="{{ route('home') }}" target="_blank" class="text-xs text-brand-700 font-semibold hover:underline flex items-center">
-                    <i class="fa-solid fa-globe mr-1"></i>ওয়েবসাইট
+            <div class="flex items-center space-x-2 sm:space-x-4 flex-shrink-0">
+                <a href="{{ route('home') }}" target="_blank" class="px-2.5 py-1.5 sm:p-0 rounded-lg bg-slate-100 sm:bg-transparent text-xs text-brand-700 font-semibold hover:underline flex items-center" title="মূল ওয়েবসাইট">
+                    <i class="fa-solid fa-globe sm:mr-1"></i><span class="hidden sm:inline">ওয়েবসাইট</span>
                 </a>
                 <form method="POST" action="{{ route('admin.logout') }}">
                     @csrf
-                    <button type="submit" class="text-xs text-rose-600 hover:text-rose-800 font-medium">
-                        <i class="fa-solid fa-power-off mr-1"></i>লগআউট
+                    <button type="submit" class="px-2.5 py-1.5 sm:p-0 rounded-lg bg-rose-50 sm:bg-transparent text-xs text-rose-600 hover:text-rose-800 font-semibold flex items-center" title="লগআউট">
+                        <i class="fa-solid fa-power-off sm:mr-1"></i><span class="hidden sm:inline">লগআউট</span>
                     </button>
                 </form>
             </div>
         </header>
 
         <!-- Alerts -->
-        <div class="p-6 pb-0">
+        <div class="px-3.5 pt-3.5 sm:px-6 sm:pt-6 pb-0">
             @if(session('success'))
-                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 rounded-r-xl text-emerald-900 text-xs mb-4 flex items-center justify-between">
-                    <span><i class="fa-solid fa-circle-check mr-2 text-emerald-600"></i>{{ session('success') }}</span>
-                    <button onclick="this.parentElement.remove()" class="text-emerald-700">&times;</button>
+                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 rounded-r-xl text-emerald-900 text-xs mb-4 flex items-center justify-between gap-2">
+                    <span class="leading-snug"><i class="fa-solid fa-circle-check mr-2 text-emerald-600"></i>{{ session('success') }}</span>
+                    <button onclick="this.parentElement.remove()" class="text-emerald-700 flex-shrink-0 px-1">&times;</button>
                 </div>
             @endif
             @if(session('error'))
-                <div class="bg-rose-50 border-l-4 border-rose-500 p-3 rounded-r-xl text-rose-900 text-xs mb-4 flex items-center justify-between">
-                    <span><i class="fa-solid fa-triangle-exclamation mr-2 text-rose-600"></i>{{ session('error') }}</span>
-                    <button onclick="this.parentElement.remove()" class="text-rose-700">&times;</button>
+                <div class="bg-rose-50 border-l-4 border-rose-500 p-3 rounded-r-xl text-rose-900 text-xs mb-4 flex items-center justify-between gap-2">
+                    <span class="leading-snug"><i class="fa-solid fa-triangle-exclamation mr-2 text-rose-600"></i>{{ session('error') }}</span>
+                    <button onclick="this.parentElement.remove()" class="text-rose-700 flex-shrink-0 px-1">&times;</button>
                 </div>
             @endif
         </div>
 
         <!-- Body -->
-        <main class="p-6 flex-grow">
+        <main class="p-3.5 sm:p-6 flex-grow overflow-x-clip">
             @yield('content')
         </main>
     </div>

@@ -15,7 +15,7 @@
             <h2 class="text-xl font-bold text-slate-900 mt-1">সদস্য প্রোফাইল, ছবি ও NID সম্পাদনা</h2>
             <p class="text-xs text-slate-500 mt-0.5">সদস্যের ছবি, জাতীয় পরিচয়পত্র (NID), ব্যক্তিগত তথ্য ও কার্ড নম্বর যেকোনো সময় আপডেট করতে পারেন</p>
         </div>
-        <div class="flex items-center space-x-2">
+        <div class="flex flex-wrap items-center gap-2">
             @if($member->member_id_card_number)
                 <a href="{{ route('member.id_card', $member->id) }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition flex items-center space-x-1.5 shadow">
                     <i class="fa-solid fa-id-card"></i>
@@ -102,7 +102,7 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                     <!-- Profile Photo Card -->
-                    <div class="p-4 bg-white rounded-2xl border border-amber-200 flex flex-col items-center text-center shadow-xs">
+                    <div class="p-4 bg-white rounded-2xl border border-amber-200 flex flex-col items-center text-center shadow-xs overflow-hidden">
                         <div class="w-20 h-24 rounded-xl bg-slate-100 border-2 border-amber-300 overflow-hidden mb-2.5 flex items-center justify-center relative shadow-inner">
                             <img id="previewMemberPhoto" src="{{ $member->effective_photo ? asset($member->effective_photo) : '' }}" class="{{ $member->effective_photo ? '' : 'hidden' }} w-full h-full object-cover">
                             <i id="iconMemberPhoto" class="fa-solid fa-user text-slate-400 text-2xl {{ $member->effective_photo ? 'hidden' : '' }}"></i>
@@ -118,7 +118,7 @@
                     </div>
 
                     <!-- NID Front Card -->
-                    <div class="p-4 bg-white rounded-2xl border border-indigo-200 flex flex-col items-center text-center shadow-xs">
+                    <div class="p-4 bg-white rounded-2xl border border-indigo-200 flex flex-col items-center text-center shadow-xs overflow-hidden">
                         <div class="w-28 h-20 rounded-xl bg-indigo-50 border-2 border-indigo-200 overflow-hidden mb-2.5 flex items-center justify-center relative shadow-inner">
                             <img id="previewNidFront" src="{{ $nidFront ? asset($nidFront) : '' }}" class="{{ $nidFront ? '' : 'hidden' }} w-full h-full object-cover">
                             <i id="iconNidFront" class="fa-solid fa-id-card text-indigo-300 text-2xl {{ $nidFront ? 'hidden' : '' }}"></i>
@@ -134,7 +134,7 @@
                     </div>
 
                     <!-- NID Back Card -->
-                    <div class="p-4 bg-white rounded-2xl border border-purple-200 flex flex-col items-center text-center shadow-xs">
+                    <div class="p-4 bg-white rounded-2xl border border-purple-200 flex flex-col items-center text-center shadow-xs overflow-hidden">
                         <div class="w-28 h-20 rounded-xl bg-purple-50 border-2 border-purple-200 overflow-hidden mb-2.5 flex items-center justify-center relative shadow-inner">
                             <img id="previewNidBack" src="{{ $nidBack ? asset($nidBack) : '' }}" class="{{ $nidBack ? '' : 'hidden' }} w-full h-full object-cover">
                             <i id="iconNidBack" class="fa-solid fa-id-card text-purple-300 text-2xl {{ $nidBack ? 'hidden' : '' }}"></i>
@@ -320,11 +320,11 @@
                 <i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>তথ্য সংরক্ষণ করলে সংশ্লিষ্ট নাগরিক অ্যাকাউন্ট ও আইডি কার্ডে স্বয়ংক্রিয়ভাবে আপডেট হবে।
             </span>
 
-            <div class="flex items-center space-x-3">
-                <a href="{{ route('admin.members.show', $member->id) }}" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">
+            <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 sm:space-x-3 w-full sm:w-auto">
+                <a href="{{ route('admin.members.show', $member->id) }}" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition text-center">
                     বাতিল
                 </a>
-                <button type="submit" class="px-7 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold shadow-lg transition flex items-center space-x-2">
+                <button type="submit" class="px-7 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold shadow-lg transition flex items-center justify-center space-x-2">
                     <i class="fa-solid fa-floppy-disk"></i>
                     <span>সদস্য তথ্য আপডেট করুন</span>
                 </button>

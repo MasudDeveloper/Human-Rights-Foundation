@@ -40,9 +40,9 @@
     </div>
 
     <!-- Actions & Filter Bar -->
-    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-center">
+    <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center">
         <!-- Category Filter Pills -->
-        <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold overflow-x-auto w-full md:w-auto">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold w-full md:w-auto">
             <a href="{{ route('admin.videos') }}" class="px-3 py-1.5 rounded-lg transition {{ !request('category') ? 'bg-slate-900 text-amber-400 font-bold' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                 সকল ভিডিও
             </a>
@@ -54,7 +54,7 @@
         </div>
 
         <!-- Search Form & Add Button -->
-        <div class="flex items-center space-x-3 w-full md:w-auto">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
             <form method="GET" action="{{ route('admin.videos') }}" class="relative flex-grow md:w-64">
                 <input type="text" 
                        name="search" 
@@ -64,7 +64,7 @@
                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
             </form>
 
-            <a href="{{ route('admin.videos.create') }}" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs rounded-xl shadow-md transition flex items-center space-x-1.5 flex-shrink-0">
+            <a href="{{ route('admin.videos.create') }}" class="px-4 py-2.5 sm:py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center space-x-1.5 flex-shrink-0">
                 <i class="fa-solid fa-plus"></i>
                 <span>নতুন ভিডিও যোগ</span>
             </a>
@@ -73,7 +73,56 @@
 
     <!-- Video List / Table -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
+        <!-- Mobile Card List -->
+        <div class="md:hidden divide-y divide-slate-100">
+            @forelse($videos as $v)
+                <div class="p-4 space-y-2.5 text-xs">
+                    <div class="flex items-start gap-3">
+                        <a href="{{ $v->watch_url }}" target="_blank" class="relative w-24 aspect-[16/9] rounded-lg overflow-hidden bg-slate-900 border border-slate-200 flex-shrink-0">
+                            <img src="{{ $v->thumbnail_url }}" alt="{{ $v->title }}" class="w-full h-full object-cover">
+                            <span class="absolute inset-0 bg-slate-950/35 flex items-center justify-center">
+                                <i class="fa-brands fa-youtube text-red-500 text-lg"></i>
+                            </span>
+                        </a>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[10px] font-semibold truncate">{{ $v->category ?: 'সাধারণ' }}</span>
+                                <form method="POST" action="{{ route('admin.videos.toggle_status', $v->id) }}" class="flex-shrink-0">
+                                    @csrf
+                                    <button type="submit" class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $v->is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500' }}">
+                                        {{ $v->is_active ? 'সক্রিয়' : 'নিষ্ক্রিয়' }}
+                                    </button>
+                                </form>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm line-clamp-2 mt-1">{{ $v->title }}</h4>
+                            <p class="text-[10px] text-slate-400 font-mono mt-0.5">ক্রম: {{ $v->sort_order }}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 pt-1">
+                        <a href="{{ route('admin.videos.edit', $v->id) }}" class="flex-1 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-center transition">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i>সম্পাদনা
+                        </a>
+                        <a href="{{ $v->watch_url }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-red-50 text-red-600 font-bold transition" title="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <form method="POST" action="{{ route('admin.videos.delete', $v->id) }}" onsubmit="return confirm('আপনি কি নিশ্চিত যে এই ভিডিওটি মুছে ফেলতে চান?')">
+                            @csrf
+                            <button type="submit" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold transition" title="মুছে ফেলুন">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            @empty
+                <div class="p-10 text-center text-slate-400">
+                    <i class="fa-solid fa-video text-3xl mb-2 block text-slate-300"></i>
+                    <p class="text-xs">কোনো ভিডিও পাওয়া যায়নি।</p>
+                    <a href="{{ route('admin.videos.create') }}" class="inline-block mt-3 px-4 py-2 bg-amber-500 text-slate-950 font-bold text-xs rounded-xl shadow hover:bg-amber-400 transition">প্রথম ভিডিও যোগ করুন</a>
+                </div>
+            @endforelse
+        </div>
+
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left text-xs text-slate-700">
                 <thead class="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
                     <tr>

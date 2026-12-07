@@ -7,7 +7,7 @@
 <div class="space-y-6">
 
     <!-- Search & Filter Bar -->
-    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-center">
+    <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center">
         <!-- Status Tabs -->
         <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
             <a href="{{ route('admin.members') }}" class="px-3 py-1.5 rounded-lg {{ !request('status') ? 'bg-slate-900 text-amber-400' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">সকল</a>
@@ -32,7 +32,53 @@
     <!-- Members Table -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         @if($members->count() > 0)
-            <div class="overflow-x-auto">
+            <!-- Mobile Card List -->
+            <div class="md:hidden divide-y divide-slate-100">
+                @foreach($members as $m)
+                    <div class="p-4 space-y-2.5 text-xs">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="font-mono font-bold text-slate-500 text-[11px]">#{{ $m->id }}</span>
+                                <h4 class="font-bold text-slate-900 text-sm truncate">{{ $m->bangla_name }}</h4>
+                                <p class="text-[10px] font-mono text-slate-400 uppercase truncate">{{ $m->english_name }}</p>
+                                <p class="text-[11px] font-bold text-blue-700 mt-0.5">{{ $m->post_name }}</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border flex-shrink-0 {{ $m->status_badge['bg'] }}">
+                                {{ $m->status_badge['label'] }}
+                            </span>
+                        </div>
+                        <div class="text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex flex-wrap justify-between gap-2">
+                            <span class="font-mono"><i class="fa-solid fa-phone mr-1 text-slate-400"></i>{{ $m->phone_number }}</span>
+                            <span><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i>{{ $m->district ?: '-' }}</span>
+                            @if($m->transaction_id)
+                                <span class="font-mono text-slate-700">TrxID: {{ $m->transaction_id }}</span>
+                            @endif
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <a href="{{ route('admin.members.show', $m->id) }}" class="py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-center transition">
+                                <i class="fa-solid fa-eye mr-1"></i>বিস্তারিত
+                            </a>
+                            <a href="{{ route('admin.members.edit', $m->id) }}" class="py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-center transition">
+                                <i class="fa-solid fa-user-pen mr-1"></i>এডিট
+                            </a>
+                            @if($m->member_id_card_number)
+                                <a href="{{ route('member.id_card', $m->id) }}" target="_blank" class="py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-center transition">
+                                    <i class="fa-solid fa-id-card mr-1"></i>কার্ড দেখুন
+                                </a>
+                            @else
+                                <a href="{{ route('admin.id_cards.create', ['member_id' => $m->id]) }}" class="py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-center transition">
+                                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>কার্ড তৈরি
+                                </a>
+                            @endif
+                            <a href="{{ route('member.print', $m->id) }}" target="_blank" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-center transition">
+                                <i class="fa-solid fa-print mr-1"></i>প্রিন্ট
+                            </a>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-left text-xs">
                     <thead class="bg-slate-50 text-slate-500 border-b border-slate-100">
                         <tr>

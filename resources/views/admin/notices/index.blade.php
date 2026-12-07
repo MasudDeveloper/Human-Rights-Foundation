@@ -40,7 +40,7 @@
     </div>
 
     <!-- Actions & Filter Bar -->
-    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-center">
+    <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center">
         <!-- Status & Category Filter -->
         <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
             <a href="{{ route('admin.notices') }}" class="px-3 py-1.5 rounded-lg {{ !request('category') && !request('status') ? 'bg-slate-900 text-amber-400' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
@@ -60,7 +60,7 @@
             </a>
         </div>
 
-        <div class="flex items-center gap-2 w-full md:w-auto">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
             <!-- Search Form -->
             <form method="GET" action="{{ route('admin.notices') }}" class="flex gap-2 flex-grow md:w-64">
                 @if(request('category'))
@@ -68,13 +68,13 @@
                 @endif
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="শিরোনাম বা বিষয়বস্তু খুঁজুন..."
                     class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-slate-900">
-                <button type="submit" class="px-3 py-2 rounded-xl bg-slate-900 text-amber-400 font-bold text-xs flex-shrink-0">
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 text-amber-400 font-bold text-xs flex-shrink-0">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
             </form>
 
             <!-- Create Button -->
-            <a href="{{ route('admin.notices.create') }}" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs shadow transition flex items-center space-x-1.5 flex-shrink-0">
+            <a href="{{ route('admin.notices.create') }}" class="px-4 py-2.5 sm:py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs shadow transition flex items-center justify-center space-x-1.5 flex-shrink-0">
                 <i class="fa-solid fa-plus"></i>
                 <span>নতুন নোটিশ প্রকাশ</span>
             </a>
@@ -84,7 +84,55 @@
     <!-- Notices Table -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         @if($notices->count() > 0)
-            <div class="overflow-x-auto">
+            <!-- Mobile Card List -->
+            <div class="md:hidden divide-y divide-slate-100">
+                @foreach($notices as $n)
+                    <div class="p-4 space-y-2.5 text-xs">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                    <span class="font-mono font-bold text-slate-400 text-[10px]">#{{ $n->id }}</span>
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold border {{ $n->category_badge['bg'] }}">{{ $n->category }}</span>
+                                    @if($n->is_ticker)
+                                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900">টিকার</span>
+                                    @endif
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm line-clamp-2">{{ $n->title }}</h4>
+                                <p class="text-[11px] text-slate-400 mt-0.5">{{ $n->formatted_date }}</p>
+                            </div>
+                            <form method="POST" action="{{ route('admin.notices.toggle_status', $n->id) }}" class="flex-shrink-0">
+                                @csrf
+                                <button type="submit" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold {{ $n->is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700' }}">
+                                    {{ $n->is_active ? 'সক্রিয়' : 'নিষ্ক্রিয়' }}
+                                </button>
+                            </form>
+                        </div>
+                        @if($n->has_file)
+                            <div>
+                                <a href="{{ $n->file_url }}" target="_blank" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold text-[11px] border border-rose-200">
+                                    <i class="fa-solid fa-file-pdf mr-1"></i>পিডিএফ ফাইল @if($n->file_size) ({{ $n->file_size }}) @endif
+                                </a>
+                            </div>
+                        @endif
+                        <div class="flex items-center gap-2 pt-1">
+                            <a href="{{ route('admin.notices.edit', $n->id) }}" class="flex-1 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-center transition">
+                                <i class="fa-solid fa-pen-to-square mr-1"></i>এডিট
+                            </a>
+                            <a href="{{ route('notices.show', $n->id) }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold transition" title="প্রিভিউ">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                            <form method="POST" action="{{ route('admin.notices.delete', $n->id) }}" onsubmit="return confirm('আপনি কি নিশ্চিত যে এই নোটিশটি মুছে ফেলতে চান?');">
+                                @csrf
+                                <button type="submit" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold transition" title="মুছে ফেলুন">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-left text-xs">
                     <thead class="bg-slate-50 text-slate-500 border-b border-slate-100 font-bold">
                         <tr>

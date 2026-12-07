@@ -51,17 +51,17 @@
                         
                         <div class="space-y-2 flex-grow">
                             <!-- Category & Date Header -->
-                            <div class="flex items-center space-x-3 text-xs">
+                            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs">
                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold border {{ $n->category_badge['bg'] }}">
                                     <i class="{{ $n->category_badge['icon'] }} mr-1"></i>
                                     {{ $n->category }}
                                 </span>
-                                <span class="text-slate-300">•</span>
+                                <span class="text-slate-300 hidden sm:inline">•</span>
                                 <span class="text-slate-500 font-medium flex items-center text-[11px]">
                                     <i class="fa-regular fa-calendar mr-1.5 text-slate-400"></i>{{ $n->formatted_date }}
                                 </span>
                                 @if($n->is_ticker)
-                                    <span class="text-slate-300">•</span>
+                                    <span class="text-slate-300 hidden sm:inline">•</span>
                                     <span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
                                         <i class="fa-solid fa-bullhorn mr-1"></i>জরুরি বার্তা
                                     </span>

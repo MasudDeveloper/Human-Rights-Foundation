@@ -83,14 +83,14 @@
             <!-- Signature Image Upload -->
             <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
                 <label class="block font-semibold text-slate-700 mb-1">ডিজিটাল স্বাক্ষর বা অফিশিয়াল সিল ছবি (স্বচ্ছ PNG)</label>
-                <div class="flex items-center space-x-4 mt-2">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:space-x-4 mt-2">
                     @if(!empty($settings['authorized_signature_img']))
-                        <div class="p-2 bg-white rounded-lg border">
+                        <div class="p-2 bg-white rounded-lg border flex-shrink-0">
                             <img src="{{ asset($settings['authorized_signature_img']) }}" alt="Signature" class="h-10 object-contain">
                         </div>
                     @endif
                     <input type="file" name="authorized_signature_img" accept="image/*"
-                        class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+                        class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs overflow-hidden">
                 </div>
                 <span class="text-[10px] text-slate-400 mt-1 block">স্বাক্ষর ছবি আপলোড না করলে টেক্সট আকারে স্বয়ংক্রিয় স্ট্যাম্প প্রদর্শিত হবে।</span>
             </div>

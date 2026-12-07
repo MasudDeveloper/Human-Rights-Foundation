@@ -7,7 +7,7 @@
     <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8">
         
         <div class="text-center mb-6">
-            <img src="{{ asset('images/org_logo_new.png') }}" alt="Logo" class="w-14 h-14 mx-auto mb-3 bg-white p-0.5 rounded-full shadow-sm">
+            <img src="{{ $siteLogo }}" alt="Logo" class="w-14 h-14 mx-auto mb-3 bg-white p-0.5 rounded-full shadow-sm object-contain">
             <h2 class="text-xl font-bold text-slate-900">ইউজার লগইন</h2>
             <p class="text-xs text-slate-500 mt-1">আপনার অভিযোগ ও আবেদনের তথ্য দেখতে লগইন করুন</p>
         </div>

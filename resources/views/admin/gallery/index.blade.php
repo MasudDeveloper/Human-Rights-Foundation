@@ -40,7 +40,7 @@
     </div>
 
     <!-- Actions & Filter Bar -->
-    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-center">
+    <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center">
         <!-- Category Filter Pills -->
         <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
             <a href="{{ route('admin.gallery') }}" class="px-3 py-1.5 rounded-lg {{ !request('category') ? 'bg-slate-900 text-amber-400 font-bold' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
@@ -54,7 +54,7 @@
         </div>
 
         <!-- Search Form & Add Button -->
-        <div class="flex items-center space-x-3 w-full md:w-auto">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
             <form method="GET" action="{{ route('admin.gallery') }}" class="relative flex-grow md:w-64">
                 <input type="text" 
                        name="search" 
@@ -64,7 +64,7 @@
                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
             </form>
 
-            <a href="{{ route('admin.gallery.create') }}" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs rounded-xl shadow-md transition flex items-center space-x-1.5 flex-shrink-0">
+            <a href="{{ route('admin.gallery.create') }}" class="px-4 py-2.5 sm:py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center space-x-1.5 flex-shrink-0">
                 <i class="fa-solid fa-cloud-arrow-up"></i>
                 <span>নতুন ছবি আপলোড</span>
             </a>
@@ -73,7 +73,50 @@
 
     <!-- Gallery Table / Card List -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
+        <!-- Mobile Card List -->
+        <div class="md:hidden divide-y divide-slate-100">
+            @forelse($photos as $photo)
+                <div class="p-4 space-y-2.5 text-xs">
+                    <div class="flex items-start gap-3">
+                        <a href="{{ $photo->image_url }}" target="_blank" class="w-20 h-16 rounded-xl overflow-hidden border border-slate-200 flex-shrink-0">
+                            <img src="{{ $photo->image_url }}" alt="{{ $photo->title }}" class="w-full h-full object-cover">
+                        </a>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 truncate">{{ $photo->category }}</span>
+                                <form method="POST" action="{{ route('admin.gallery.toggle_status', $photo->id) }}" class="flex-shrink-0">
+                                    @csrf
+                                    <button type="submit" class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $photo->is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500 border border-slate-300' }}">
+                                        {{ $photo->is_active ? 'সক্রিয়' : 'নিষ্ক্রিয়' }}
+                                    </button>
+                                </form>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm line-clamp-1 mt-1">{{ $photo->title }}</h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5">{{ $photo->formatted_date }} • ক্রম: {{ $photo->sort_order }}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 pt-1">
+                        <a href="{{ route('admin.gallery.edit', $photo->id) }}" class="flex-1 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-center transition">
+                            <i class="fa-solid fa-pen mr-1"></i>সম্পাদনা
+                        </a>
+                        <form method="POST" action="{{ route('admin.gallery.delete', $photo->id) }}" onsubmit="return confirm('আপনি কি নিশ্চিতভাবে এই ছবিটি মুছে ফেলতে চান?');">
+                            @csrf
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold transition" title="মুছে ফেলুন">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            @empty
+                <div class="p-10 text-center text-slate-400">
+                    <i class="fa-regular fa-images text-3xl mb-2 text-slate-300 block"></i>
+                    <p class="text-xs font-semibold">কোনো ছবি পাওয়া যায়নি</p>
+                    <a href="{{ route('admin.gallery.create') }}" class="text-amber-600 hover:underline text-xs mt-2 inline-block font-bold">প্রথম ছবি আপলোড করুন</a>
+                </div>
+            @endforelse
+        </div>
+
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left text-xs text-slate-700">
                 <thead class="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
                     <tr>

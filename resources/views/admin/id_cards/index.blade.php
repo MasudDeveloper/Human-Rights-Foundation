@@ -40,7 +40,7 @@
     </div>
 
     <!-- Actions & Filter Bar -->
-    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-center">
+    <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center">
         <!-- Status & Designation Filters -->
         <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold w-full md:w-auto">
             <a href="{{ route('admin.id_cards') }}" class="px-3 py-1.5 rounded-lg transition {{ !request('status') || request('status') === 'generated' ? 'bg-slate-900 text-amber-400 font-bold' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
@@ -52,7 +52,7 @@
         </div>
 
         <!-- Search Form & Create Action Button -->
-        <div class="flex items-center space-x-2.5 w-full md:w-auto">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
             <form method="GET" action="{{ route('admin.id_cards') }}" class="relative flex-grow md:w-60">
                 <input type="text" 
                        name="search" 
@@ -65,7 +65,7 @@
                 @endif
             </form>
 
-            <a href="{{ route('admin.id_cards.create') }}" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs rounded-xl shadow-md transition flex items-center space-x-1.5 flex-shrink-0">
+            <a href="{{ route('admin.id_cards.create') }}" class="px-4 py-2.5 sm:py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center space-x-1.5 flex-shrink-0">
                 <i class="fa-solid fa-plus"></i>
                 <span>সরাসরি নতুন কার্ড তৈরি</span>
             </a>
@@ -74,7 +74,74 @@
 
     <!-- ID Cards Table -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
+        <!-- Mobile Card List -->
+        <div class="md:hidden divide-y divide-slate-100">
+            @forelse($cards as $c)
+                <div class="p-4 space-y-3 text-xs">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-slate-100 border-2 border-amber-400 overflow-hidden flex items-center justify-center flex-shrink-0">
+                            @if($c->effective_photo)
+                                <img src="{{ $c->effective_photo }}" alt="{{ $c->bangla_name }}" class="w-full h-full object-cover">
+                            @else
+                                <i class="fa-solid fa-user text-slate-400 text-base"></i>
+                            @endif
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                @if($c->member_id_card_number)
+                                    <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-950 font-mono font-bold text-[11px] border border-amber-200">{{ $c->member_id_card_number }}</span>
+                                @else
+                                    <span class="text-slate-400 font-mono text-[10px]">জেনারেট হয়নি</span>
+                                @endif
+                                @if($c->id_card_status === 'generated')
+                                    @php $isExpired = $c->id_card_expiry_date && strtotime($c->id_card_expiry_date) < time(); @endphp
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $isExpired ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-800' }}">
+                                        {{ $isExpired ? 'মেয়াদোত্তীর্ণ' : 'সক্রিয় কার্ড' }}
+                                    </span>
+                                @else
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">কার্ডহীন</span>
+                                @endif
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm truncate mt-1">{{ $c->bangla_name }}</h4>
+                            <p class="text-[11px] font-mono text-slate-400 uppercase truncate">{{ $c->english_name }}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-[11px]">
+                        <span class="font-semibold text-blue-900 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">{{ $c->post_name ?: 'সদস্য' }}</span>
+                        <span class="font-mono text-slate-700">{{ $c->phone_number }} @if($c->blood_group)<strong class="text-rose-600 ml-1">({{ $c->blood_group }})</strong>@endif</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        @if($c->id_card_status === 'generated')
+                            <a href="{{ route('member.id_card', $c->id) }}" target="_blank" class="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-center transition shadow-xs">
+                                <i class="fa-solid fa-id-card mr-1"></i>কার্ড দেখুন ও প্রিন্ট
+                            </a>
+                        @else
+                            <a href="{{ route('admin.id_cards.create', ['member_id' => $c->id]) }}" class="flex-1 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-center transition shadow-xs">
+                                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>কার্ড তৈরি
+                            </a>
+                        @endif
+                        <a href="{{ route('admin.members.edit', $c->id) }}" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition" title="এডিট">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </a>
+                        <a href="{{ route('admin.members.show', $c->id) }}" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-blue-700 font-bold transition" title="বিস্তারিত">
+                            <i class="fa-solid fa-eye"></i>
+                        </a>
+                    </div>
+                </div>
+            @empty
+                <div class="p-10 text-center text-slate-400">
+                    <i class="fa-solid fa-address-card text-4xl mb-2 block text-slate-300"></i>
+                    <p class="text-xs">কোনো আইডি কার্ড পাওয়া যায়নি।</p>
+                    <a href="{{ route('admin.id_cards.create') }}" class="inline-block mt-3 px-4 py-2 bg-amber-500 text-slate-950 font-bold text-xs rounded-xl shadow hover:bg-amber-400 transition">
+                        নতুন আইডি কার্ড জেনারেট করুন
+                    </a>
+                </div>
+            @endforelse
+        </div>
+
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left text-xs text-slate-700">
                 <thead class="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
                     <tr>

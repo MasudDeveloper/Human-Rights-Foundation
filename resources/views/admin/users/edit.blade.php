@@ -7,7 +7,7 @@
 <div class="max-w-3xl mx-auto space-y-6">
 
     <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="flex items-center justify-between border-b pb-4 mb-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b pb-4 mb-6">
             <div>
                 <span class="text-xs text-amber-600 font-bold uppercase tracking-wider flex items-center">
                     <i class="fa-solid fa-user-pen mr-1.5"></i>অ্যাডমিন নিয়ন্ত্রণ
@@ -75,7 +75,7 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                     <!-- Profile Photo Card -->
-                    <div class="p-3.5 bg-slate-50/70 rounded-2xl border border-slate-200 text-center flex flex-col items-center">
+                    <div class="p-3.5 bg-slate-50/70 rounded-2xl border border-slate-200 text-center flex flex-col items-center overflow-hidden">
                         <div class="w-16 h-16 rounded-full bg-slate-200 border-2 border-slate-300 overflow-hidden mb-2 flex items-center justify-center relative shadow-xs">
                             <img id="previewUserPhoto" src="{{ $user->profile_image ? asset($user->profile_image) : '' }}" class="{{ $user->profile_image ? '' : 'hidden' }} w-full h-full object-cover">
                             <i id="iconUserPhoto" class="fa-solid fa-user text-slate-400 text-xl {{ $user->profile_image ? 'hidden' : '' }}"></i>
@@ -91,7 +91,7 @@
                     </div>
 
                     <!-- NID Front Card -->
-                    <div class="p-3.5 bg-slate-50/70 rounded-2xl border border-slate-200 text-center flex flex-col items-center">
+                    <div class="p-3.5 bg-slate-50/70 rounded-2xl border border-slate-200 text-center flex flex-col items-center overflow-hidden">
                         <div class="w-24 h-16 rounded-xl bg-indigo-50 border-2 border-indigo-200 overflow-hidden mb-2 flex items-center justify-center relative shadow-xs">
                             <img id="previewUserNidFront" src="{{ $user->nid_front_image ? asset($user->nid_front_image) : '' }}" class="{{ $user->nid_front_image ? '' : 'hidden' }} w-full h-full object-cover">
                             <i id="iconUserNidFront" class="fa-solid fa-id-card text-indigo-300 text-xl {{ $user->nid_front_image ? 'hidden' : '' }}"></i>
@@ -107,7 +107,7 @@
                     </div>
 
                     <!-- NID Back Card -->
-                    <div class="p-3.5 bg-slate-50/70 rounded-2xl border border-slate-200 text-center flex flex-col items-center">
+                    <div class="p-3.5 bg-slate-50/70 rounded-2xl border border-slate-200 text-center flex flex-col items-center overflow-hidden">
                         <div class="w-24 h-16 rounded-xl bg-purple-50 border-2 border-purple-200 overflow-hidden mb-2 flex items-center justify-center relative shadow-xs">
                             <img id="previewUserNidBack" src="{{ $user->nid_back_image ? asset($user->nid_back_image) : '' }}" class="{{ $user->nid_back_image ? '' : 'hidden' }} w-full h-full object-cover">
                             <i id="iconUserNidBack" class="fa-solid fa-id-card text-purple-300 text-xl {{ $user->nid_back_image ? 'hidden' : '' }}"></i>
@@ -124,11 +124,11 @@
                 </div>
             </div>
 
-            <div class="pt-4 border-t flex justify-end space-x-3">
-                <a href="{{ route('admin.users.show', $user->id) }}" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">
+            <div class="pt-4 border-t flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:space-x-3">
+                <a href="{{ route('admin.users.show', $user->id) }}" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition text-center">
                     বাতিল
                 </a>
-                <button type="submit" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold shadow transition flex items-center space-x-1.5">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold shadow transition flex items-center justify-center space-x-1.5">
                     <i class="fa-solid fa-check"></i>
                     <span>তথ্য সংরক্ষণ করুন</span>
                 </button>

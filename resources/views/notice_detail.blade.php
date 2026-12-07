@@ -7,12 +7,12 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
 
         <!-- Breadcrumb -->
-        <nav class="flex items-center space-x-2 text-xs text-slate-500 mb-6 font-medium">
-            <a href="{{ route('home') }}" class="hover:text-blue-700">হোম</a>
-            <span><i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i></span>
-            <a href="{{ route('notices') }}" class="hover:text-blue-700">নোটিশ ও বিজ্ঞপ্তি</a>
-            <span><i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i></span>
-            <span class="text-slate-800 font-bold truncate max-w-xs">{{ $notice->title }}</span>
+        <nav class="flex items-center space-x-2 text-xs text-slate-500 mb-6 font-medium min-w-0">
+            <a href="{{ route('home') }}" class="hover:text-blue-700 flex-shrink-0">হোম</a>
+            <span class="flex-shrink-0"><i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i></span>
+            <a href="{{ route('notices') }}" class="hover:text-blue-700 flex-shrink-0">নোটিশ ও বিজ্ঞপ্তি</a>
+            <span class="flex-shrink-0"><i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i></span>
+            <span class="text-slate-800 font-bold truncate min-w-0 flex-1">{{ $notice->title }}</span>
         </nav>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -89,7 +89,7 @@
                         <span class="text-xs font-bold text-slate-700 block flex items-center">
                             <i class="fa-solid fa-book-open-reader mr-1.5 text-rose-600"></i>ডকুমেন্ট প্রিভিউয়ার:
                         </span>
-                        <div class="w-full h-[520px] rounded-2xl overflow-hidden border border-slate-300 bg-slate-100 shadow-inner">
+                        <div class="w-full h-[360px] sm:h-[520px] rounded-2xl overflow-hidden border border-slate-300 bg-slate-100 shadow-inner">
                             <iframe src="{{ $notice->file_url }}#toolbar=1" class="w-full h-full" frameborder="0"></iframe>
                         </div>
                     </div>

@@ -13,7 +13,7 @@
             <h2 class="text-xl font-bold text-slate-900 mt-1">{{ $complaint->name }}</h2>
             <p class="text-xs text-amber-600 font-semibold"><i class="fa-solid fa-tag mr-1"></i>{{ $complaint->complaint_type }}</p>
         </div>
-        <div class="flex items-center space-x-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border {{ $complaint->status_badge['bg'] }}">
                 {{ $complaint->status_badge['label'] }}
             </span>
@@ -108,7 +108,21 @@
             অভিযুক্ত ব্যক্তি বা আসামির তালিকা ({{ $complaint->accuseds->count() }} জন)
         </div>
         @if($complaint->accuseds->count() > 0)
-            <div class="overflow-x-auto">
+            <!-- Mobile Card List -->
+            <div class="md:hidden divide-y divide-slate-100">
+                @foreach($complaint->accuseds as $i => $acc)
+                    <div class="p-4 space-y-1 text-xs">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-slate-900">{{ $i + 1 }}. {{ $acc->name }}</span>
+                            @if($acc->age)<span class="text-slate-500 font-mono text-[11px]">{{ $acc->age }} বছর</span>@endif
+                        </div>
+                        <p class="text-slate-500 text-[11px]">পিতা: {{ $acc->father_name ?: '-' }} • ফোন: <span class="font-mono">{{ $acc->phone ?: '-' }}</span></p>
+                        <p class="text-slate-600 text-[11px]">ঠিকানা: {{ $acc->address ?: '-' }}</p>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-left">
                     <thead class="bg-slate-100 text-slate-600 border-b">
                         <tr>
@@ -145,7 +159,18 @@
             <div class="p-4 bg-slate-50 border-b border-slate-100 font-bold text-slate-800">
                 সাক্ষীদের তালিকা
             </div>
-            <div class="overflow-x-auto">
+            <!-- Mobile Card List -->
+            <div class="md:hidden divide-y divide-slate-100">
+                @foreach($complaint->witnesses as $i => $w)
+                    <div class="p-4 space-y-1 text-xs">
+                        <span class="font-bold text-slate-900 block">{{ $i + 1 }}. {{ $w->name }}</span>
+                        <p class="text-slate-500 text-[11px]">পিতা: {{ $w->father_name ?: '-' }} • ফোন: <span class="font-mono">{{ $w->phone_number ?: '-' }}</span></p>
+                        <p class="text-slate-600 text-[11px]">ঠিকানা: {{ $w->address ?: '-' }}</p>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-left">
                     <thead class="bg-slate-100 text-slate-600 border-b">
                         <tr>

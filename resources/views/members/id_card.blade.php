@@ -62,6 +62,20 @@
         }
 
         /* Print Settings */
+        @media screen and (max-width: 390px) {
+            .card-scale-wrap {
+                transform: scale(0.86);
+                transform-origin: top center;
+                margin-bottom: -74px;
+            }
+        }
+        @media screen and (min-width: 391px) and (max-width: 420px) {
+            .card-scale-wrap {
+                transform: scale(0.95);
+                transform-origin: top center;
+                margin-bottom: -26px;
+            }
+        }
         @media print {
             body {
                 background: #ffffff !important;
@@ -92,11 +106,11 @@
         }
     </style>
 </head>
-<body class="min-h-screen text-slate-800 py-8 px-4 flex flex-col items-center justify-center">
+<body class="min-h-screen text-slate-800 py-5 sm:py-8 px-3 sm:px-4 flex flex-col items-center justify-center overflow-x-clip">
 
     <!-- Top Action Bar (Screen Only) -->
-    <div class="no-print w-full max-w-4xl mb-6 flex flex-wrap justify-between items-center gap-3 bg-slate-900/90 backdrop-blur-md p-4 rounded-2xl border border-slate-700/70 text-white shadow-2xl">
-        <div class="flex items-center space-x-3">
+    <div class="no-print w-full max-w-4xl mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-900/90 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-slate-700/70 text-white shadow-2xl">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
             @if(session('admin_logged_in'))
                 <a href="{{ route('admin.id_cards') }}" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-xs transition flex items-center space-x-1.5 border border-slate-700">
                     <i class="fa-solid fa-arrow-left"></i>
@@ -108,26 +122,26 @@
                     <span>সদস্য তালিকা</span>
                 </a>
             @endif
-            <span class="text-xs text-slate-500">|</span>
+            <span class="text-xs text-slate-500 hidden sm:inline">|</span>
             <div class="flex items-center space-x-1.5">
                 <i class="fa-solid fa-id-badge text-sky-400 text-xs"></i>
                 <span class="text-xs font-mono font-bold text-sky-300">ID: {{ $member->member_id_card_number }}</span>
             </div>
-            <span class="text-xs font-bold text-slate-300 truncate max-w-[200px]">({{ $member->english_name ?: $member->bangla_name }})</span>
+            <span class="text-xs font-bold text-slate-300 truncate max-w-[180px] sm:max-w-[200px]">({{ $member->english_name ?: $member->bangla_name }})</span>
         </div>
 
-        <div class="flex items-center space-x-2">
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             @if(session('admin_logged_in') && session('admin_role') === 'super_admin')
                 <a href="{{ route('admin.settings') }}" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-xs transition flex items-center space-x-1 border border-slate-700">
                     <i class="fa-solid fa-sliders"></i>
                     <span>সেটিংস</span>
                 </a>
             @endif
-            <a href="{{ route('member.verify', ['search' => $member->member_id_card_number]) }}" target="_blank" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition flex items-center space-x-1.5 shadow">
+            <a href="{{ route('member.verify', ['search' => $member->member_id_card_number]) }}" target="_blank" class="flex-1 sm:flex-none justify-center px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition flex items-center space-x-1.5 shadow">
                 <i class="fa-solid fa-circle-check"></i>
                 <span>অনলাইন ভেরিফাই</span>
             </a>
-            <button onclick="window.print()" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 text-white font-black text-xs shadow-lg transition flex items-center space-x-1.5">
+            <button onclick="window.print()" class="flex-1 sm:flex-none justify-center px-4 py-1.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 text-white font-black text-xs shadow-lg transition flex items-center space-x-1.5">
                 <i class="fa-solid fa-print"></i>
                 <span>প্রিন্ট / PDF ডাউনলোড</span>
             </button>
@@ -135,9 +149,10 @@
     </div>
 
     <!-- ID Cards Container (Front & Back Side-by-Side) -->
-    <div class="print-container flex flex-col md:flex-row gap-8 items-center justify-center">
+    <div class="print-container flex flex-col md:flex-row gap-6 sm:gap-8 items-center justify-center w-full">
         
         <!-- ================= CARD FRONT ================= -->
+        <div class="card-scale-wrap">
         <div class="id-card card-front">
             
             <!-- Circular Profile Photo -->
@@ -192,9 +207,11 @@
             </div>
 
         </div>
+        </div>
 
 
         <!-- ================= CARD BACK ================= -->
+        <div class="card-scale-wrap">
         <div class="id-card card-back">
 
             <!-- QR Code for Instant Smartphone Online Verification -->
@@ -223,6 +240,7 @@
                 </div>
             @endif
 
+        </div>
         </div>
 
     </div>

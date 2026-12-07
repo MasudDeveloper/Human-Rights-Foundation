@@ -35,18 +35,18 @@
             <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
                 <!-- Verified Top Banner -->
                 <div class="p-6 bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-800 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-12 h-12 rounded-full bg-white text-emerald-700 flex items-center justify-center text-2xl shadow">
+                    <div class="flex items-start sm:items-center space-x-3 min-w-0">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-emerald-700 flex items-center justify-center text-xl sm:text-2xl shadow flex-shrink-0">
                             <i class="fa-solid fa-circle-check"></i>
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <span class="text-xs text-emerald-200 font-bold uppercase tracking-wider">ভেরিফাইড সদস্য প্রোফাইল</span>
-                            <h2 class="text-xl font-bold text-white mt-0.5">{{ $member->bangla_name }} ({{ $member->english_name }})</h2>
+                            <h2 class="text-lg sm:text-xl font-bold text-white mt-0.5 break-words">{{ $member->bangla_name }} ({{ $member->english_name }})</h2>
                             <p class="text-xs text-emerald-100 font-mono">আইডি নং: <strong>{{ $member->member_id_card_number }}</strong></p>
                         </div>
                     </div>
-                    <div>
-                        <a href="{{ route('member.id_card', $member->id) }}" target="_blank" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-md transition flex items-center space-x-1.5">
+                    <div class="w-full sm:w-auto">
+                        <a href="{{ route('member.id_card', $member->id) }}" target="_blank" class="w-full sm:w-auto justify-center px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-md transition flex items-center space-x-1.5">
                             <i class="fa-solid fa-id-card"></i>
                             <span>ডিজিটাল আইডি কার্ড দেখুন</span>
                         </a>
@@ -98,10 +98,10 @@
                 </div>
 
                 <!-- Footer Action -->
-                <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center text-xs">
+                <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs">
                     <span class="text-slate-500 text-[11px]">অনুমোদনকারী: {{ $siteSettings['authorized_signature_name'] ?? 'ব্যারিস্টার এ. কে. এম. শহীদুল ইসলাম' }}</span>
 
-                    <a href="{{ route('member.id_card', $member->id) }}" target="_blank" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold shadow transition flex items-center space-x-1.5">
+                    <a href="{{ route('member.id_card', $member->id) }}" target="_blank" class="w-full sm:w-auto justify-center px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold shadow transition flex items-center space-x-1.5">
                         <i class="fa-solid fa-print"></i>
                         <span>প্রিন্ট আইডি কার্ড</span>
                     </a>

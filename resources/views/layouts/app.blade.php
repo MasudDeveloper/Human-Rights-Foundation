@@ -59,6 +59,11 @@
 
     <style>
         [x-cloak] { display: none !important; }
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
         body {
             font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
             background-color: #f8fafc;
@@ -82,7 +87,7 @@
         /* Native PWA Bottom bar padding on mobile */
         @media (max-width: 768px) {
             .mobile-bottom-space {
-                padding-bottom: 72px;
+                padding-bottom: 84px;
             }
         }
     </style>
@@ -91,14 +96,14 @@
 <body class="bg-slate-50 min-h-screen flex flex-col mobile-bottom-space" x-data="{ mobileSidebar: false }" @keydown.escape.window="mobileSidebar = false">
 
     @if(session('impersonating_by_admin'))
-        <div class="bg-amber-400 text-slate-950 px-4 py-2 text-xs font-bold flex justify-between items-center shadow-md sticky top-0 z-50 border-b border-amber-500">
-            <div class="flex items-center space-x-2">
-                <i class="fa-solid fa-user-secret text-base text-slate-900"></i>
-                <span>সুপার অ্যাডমিন ইম্পার্সোনেশন মোড: আপনি নাগরিক <strong>{{ Auth::user()->name }}</strong> ({{ Auth::user()->number }})-এর অ্যাকাউন্টে লগইন অবস্থায় আছেন।</span>
+        <div class="bg-amber-400 text-slate-950 px-3 sm:px-4 py-2 text-xs font-bold flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 shadow-md sticky top-0 z-50 border-b border-amber-500">
+            <div class="flex items-start sm:items-center space-x-2">
+                <i class="fa-solid fa-user-secret text-base text-slate-900 mt-0.5 sm:mt-0 flex-shrink-0"></i>
+                <span class="leading-snug">সুপার অ্যাডমিন ইম্পার্সোনেশন মোড: আপনি নাগরিক <strong>{{ Auth::user()->name }}</strong> ({{ Auth::user()->number }})-এর অ্যাকাউন্টে লগইন অবস্থায় আছেন।</span>
             </div>
-            <form method="POST" action="{{ route('admin.leave_impersonation') }}">
+            <form method="POST" action="{{ route('admin.leave_impersonation') }}" class="flex-shrink-0">
                 @csrf
-                <button type="submit" class="px-3 py-1 bg-slate-950 text-amber-300 rounded-lg hover:bg-slate-800 transition shadow">
+                <button type="submit" class="px-3 py-1.5 bg-slate-950 text-amber-300 rounded-lg hover:bg-slate-800 transition shadow text-[11px]">
                     <i class="fa-solid fa-arrow-right-from-bracket mr-1"></i>অ্যাডমিন প্যানেলে ফিরে যান
                 </button>
             </form>
@@ -154,20 +159,20 @@
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
             
             <!-- Logo & Organization Title -->
-            <a href="{{ route('home') }}" class="flex items-center space-x-4 group text-center md:text-left">
+            <a href="{{ route('home') }}" class="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 group text-center sm:text-left min-w-0 w-full md:w-auto">
                 <div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
                     <img src="{{ $siteLogo }}" alt="Organization Logo" class="max-h-full max-w-full object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.6)]">
                 </div>
-                <div>
-                    <h1 class="text-base sm:text-xl font-black text-white tracking-wide uppercase leading-tight group-hover:text-amber-300 transition-colors">
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-xl font-black text-white tracking-wide uppercase leading-tight group-hover:text-amber-300 transition-colors break-words">
                         {{ $siteSettings['org_name_en'] ?? 'International Legal Aid & Human Rights Foundation' }}
                     </h1>
-                    <p class="text-xs sm:text-sm text-amber-300 font-bold tracking-tight mt-0.5">
+                    <p class="text-xs sm:text-sm text-amber-300 font-bold tracking-tight mt-0.5 break-words">
                         {{ $siteSettings['org_name_bn'] ?? 'আন্তর্জাতিক মানবাধিকার আইন সহায়তাকারী ফাউন্ডেশন' }}
                     </p>
-                    <div class="inline-flex items-center text-[10px] sm:text-[11px] text-cyan-200 font-bold mt-1 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10">
-                        <i class="fa-solid fa-scale-balanced text-amber-400 mr-1.5"></i>
-                        <span>{{ $siteSettings['site_slogan'] ?? 'ন্যায় বিচার প্রতিষ্ঠায় আপোষহীন' }}</span>
+                    <div class="inline-flex items-center text-[10px] sm:text-[11px] text-cyan-200 font-bold mt-1.5 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10 max-w-full">
+                        <i class="fa-solid fa-scale-balanced text-amber-400 mr-1.5 flex-shrink-0"></i>
+                        <span class="truncate">{{ $siteSettings['site_slogan'] ?? 'ন্যায় বিচার প্রতিষ্ঠায় আপোষহীন' }}</span>
                     </div>
                 </div>
             </a>
@@ -331,7 +336,7 @@
     </header>
 
     <!-- Mobile Off-Canvas Slide-In Sidebar Menu -->
-    <div x-show="mobileSidebar" x-cloak class="relative z-50 md:hidden">
+    <div x-show="mobileSidebar" x-cloak class="relative z-[60] md:hidden">
         <!-- Backdrop Blur Overlay -->
         <div x-show="mobileSidebar"
              x-transition:enter="ease-out duration-300"
@@ -593,10 +598,10 @@
                 </div>
             </div>
 
-            <div class="border-t border-brand-800/60 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
+            <div class="border-t border-brand-800/60 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-2 text-xs text-slate-500">
                 <p>© {{ date('Y') }} {{ $siteSettings['org_name_en'] ?? 'International Legal Aid & Human Rights Foundation' }}. সর্বস্বত্ব সংরক্ষিত।</p>
 
-                <p class="mt-2 sm:mt-0 flex items-center space-x-1.5 text-xs text-slate-400">
+                <p class="flex flex-wrap items-center justify-center gap-x-1.5 text-xs text-slate-400">
                     <span>Developed by</span>
                     <span class="text-amber-400 font-semibold">Ln Md Saiful Chowdhury</span>
                     <span>(<a href="tel:+8801852186180" class="hover:text-amber-300 transition text-slate-300 font-mono">+880 1852-186180</a>)</span>
@@ -606,7 +611,7 @@
     </footer>
 
     <!-- Native App-Like Mobile Bottom Navigation Bar -->
-    <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-lg px-2 py-1.5 flex justify-around items-center">
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-lg px-1.5 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] flex justify-around items-center">
         <a href="{{ route('home') }}" class="flex flex-col items-center py-1 px-2 text-xs {{ request()->routeIs('home') ? 'text-brand-900 font-bold' : 'text-slate-500' }}">
             <i class="fa-solid fa-house text-base mb-0.5"></i>
             <span class="text-[10px]">হোম</span>
@@ -637,20 +642,20 @@
     </div>
 
     <!-- Floating PWA Install Widget (Mobile & Desktop) -->
-    <div id="pwaFloatingWidget" class="fixed bottom-20 right-3.5 sm:bottom-6 sm:right-6 z-40 select-none transition-all duration-300">
+    <div id="pwaFloatingWidget" class="fixed bottom-[74px] right-3 sm:bottom-6 sm:right-6 z-30 select-none transition-all duration-300">
         <!-- Floating Button Trigger (Non-dismissable) -->
-        <button type="button" id="floatingPwaBtn" class="group flex flex-col items-center bg-gradient-to-b from-[#082038] via-[#051525] to-[#020b14] border-2 border-amber-400/90 shadow-[0_8px_25px_rgba(0,0,0,0.45)] hover:shadow-[0_12px_30px_rgba(245,158,11,0.35)] rounded-2xl p-2 sm:p-2.5 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer">
+        <button type="button" id="floatingPwaBtn" class="group flex flex-col items-center bg-gradient-to-b from-[#082038] via-[#051525] to-[#020b14] border-2 border-amber-400/90 shadow-[0_8px_25px_rgba(0,0,0,0.45)] hover:shadow-[0_12px_30px_rgba(245,158,11,0.35)] rounded-2xl p-1.5 sm:p-2.5 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer">
             <!-- App Icon with Download Badge -->
-            <div class="relative w-11 h-11 sm:w-13 sm:h-13 rounded-xl bg-white/10 flex items-center justify-center p-1 border border-white/15 overflow-hidden">
+            <div class="relative w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-white/10 flex items-center justify-center p-1 border border-white/15 overflow-hidden">
                 <img src="{{ $siteLogo }}" alt="App Icon" class="w-full h-full object-contain filter drop-shadow">
-                <span class="absolute bottom-0 right-0 bg-emerald-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-[9px] shadow animate-pulse">
+                <span class="absolute bottom-0 right-0 bg-emerald-500 text-white rounded-full w-3.5 h-3.5 sm:w-4 sm:h-4 flex items-center justify-center text-[8px] sm:text-[9px] shadow animate-pulse">
                     <i class="fa-solid fa-download"></i>
                 </span>
             </div>
 
             <!-- Text Label: Only "Install Now" in English -->
-            <div class="mt-1 text-center">
-                <span class="block text-[11px] sm:text-xs font-black text-amber-300 tracking-wide leading-tight group-hover:text-amber-200 font-sans">
+            <div class="mt-0.5 sm:mt-1 text-center">
+                <span class="block text-[9px] sm:text-xs font-black text-amber-300 tracking-wide leading-tight group-hover:text-amber-200 font-sans">
                     Install Now
                 </span>
             </div>
@@ -658,7 +663,7 @@
     </div>
 
     <!-- PWA Install Guide Modal (Shown when deferred prompt is not directly available e.g. iOS Safari) -->
-    <div id="pwaGuideModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div id="pwaGuideModal" class="fixed inset-0 z-[70] bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 text-slate-800 relative animate-in fade-in zoom-in-95 duration-200">
             <button type="button" id="pwaCloseModalBtn" class="absolute top-3 right-3 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-100 transition">
                 <i class="fa-solid fa-xmark text-lg"></i>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>অ্যাডমিন লগইন - আন্তর্জাতিক মানবাধিকার আইন সহায়তাকারী ফাউন্ডেশন</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/org_logo_new.png') }}">
+    <link rel="icon" type="image/png" href="{{ $siteFavicon }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,9 +13,9 @@
 </head>
 <body class="bg-slate-900 min-h-screen flex items-center justify-center p-4 font-sans text-slate-800">
 
-    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-8 border border-slate-800">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-6 sm:p-8 border border-slate-800">
         <div class="text-center mb-6">
-            <img src="{{ asset('images/org_logo_new.png') }}" alt="Logo" class="w-16 h-16 mx-auto mb-2 bg-white p-1 rounded-full shadow border">
+            <img src="{{ $siteLogo }}" alt="Logo" class="w-16 h-16 mx-auto mb-2 bg-white p-1 rounded-full shadow border object-contain">
             <h1 class="text-xl font-bold text-slate-900">অ্যাডমিন প্যানেল</h1>
             <p class="text-xs text-slate-500 mt-1">প্রশাসনিক কার্যক্রমে প্রবেশ করতে লগইন করুন</p>
         </div>

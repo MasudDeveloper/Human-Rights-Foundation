@@ -65,7 +65,7 @@
 
     <!-- Recent Complaints Table -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="p-5 border-b border-slate-100 flex justify-between items-center">
+        <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-wrap justify-between items-center gap-2">
             <h3 class="text-sm font-bold text-slate-800 flex items-center">
                 <i class="fa-solid fa-file-lines text-amber-500 mr-2"></i>
                 <span>সাম্প্রতিক অভিযোগসমূহ</span>
@@ -75,7 +75,39 @@
             </a>
         </div>
 
-        <div class="overflow-x-auto">
+        <!-- Mobile Card List -->
+        <div class="md:hidden divide-y divide-slate-100">
+            @forelse($recentComplaints as $c)
+                <div class="p-4 space-y-2.5 text-xs">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="font-mono font-bold text-slate-500 text-[11px]">#{{ $c->id }}</span>
+                            <h4 class="font-bold text-slate-900 text-sm truncate">{{ $c->name }}</h4>
+                            <p class="text-[11px] text-slate-500">{{ $c->complaint_type }} • {{ $c->district }}</p>
+                        </div>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border flex-shrink-0 {{ $c->status_badge['bg'] }}">
+                            {{ $c->status_badge['label'] }}
+                        </span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pt-1">
+                        <span class="font-mono"><i class="fa-solid fa-phone mr-1 text-slate-400"></i>{{ $c->phone_number }}</span>
+                        <span class="font-mono font-semibold text-brand-800">TrxID: {{ $c->transaction_id }}</span>
+                    </div>
+                    <div class="flex items-center gap-2 pt-1.5">
+                        <a href="{{ route('admin.complaints.show', $c->id) }}" class="flex-1 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-center transition">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i>ব্যবস্থাপনা
+                        </a>
+                        <a href="{{ route('complaint.print', $c->id) }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition" title="প্রিন্ট">
+                            <i class="fa-solid fa-print"></i>
+                        </a>
+                    </div>
+                </div>
+            @empty
+                <div class="p-8 text-center text-slate-400 text-xs">কোনো সাম্প্রতিক অভিযোগ নেই।</div>
+            @endforelse
+        </div>
+
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead class="bg-slate-50 text-slate-500 border-b border-slate-100">
                     <tr>
@@ -120,7 +152,7 @@
 
     <!-- Recent Member Applications -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="p-5 border-b border-slate-100 flex justify-between items-center">
+        <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-wrap justify-between items-center gap-2">
             <h3 class="text-sm font-bold text-slate-800 flex items-center">
                 <i class="fa-solid fa-id-badge text-blue-600 mr-2"></i>
                 <span>সাম্প্রতিক সদস্য আবেদনসমূহ</span>
@@ -130,7 +162,38 @@
             </a>
         </div>
 
-        <div class="overflow-x-auto">
+        <!-- Mobile Card List -->
+        <div class="md:hidden divide-y divide-slate-100">
+            @forelse($recentMembers as $m)
+                <div class="p-4 space-y-2.5 text-xs">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="font-mono font-bold text-slate-500 text-[11px]">#{{ $m->id }}</span>
+                            <h4 class="font-bold text-slate-900 text-sm truncate">{{ $m->bangla_name }}</h4>
+                            <p class="text-[11px] font-semibold text-blue-700">{{ $m->post_name }} • {{ $m->district }}</p>
+                        </div>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border flex-shrink-0 {{ $m->status_badge['bg'] }}">
+                            {{ $m->status_badge['label'] }}
+                        </span>
+                    </div>
+                    <div class="text-[11px] font-mono text-slate-500">
+                        <i class="fa-solid fa-phone mr-1 text-slate-400"></i>{{ $m->phone_number }}
+                    </div>
+                    <div class="flex items-center gap-2 pt-1">
+                        <a href="{{ route('admin.members.show', $m->id) }}" class="flex-1 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-center transition">
+                            বিস্তারিত
+                        </a>
+                        <a href="{{ route('member.print', $m->id) }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition" title="প্রিন্ট">
+                            <i class="fa-solid fa-print"></i>
+                        </a>
+                    </div>
+                </div>
+            @empty
+                <div class="p-8 text-center text-slate-400 text-xs">কোনো সাম্প্রতিক সদস্য আবেদন নেই।</div>
+            @endforelse
+        </div>
+
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead class="bg-slate-50 text-slate-500 border-b border-slate-100">
                     <tr>

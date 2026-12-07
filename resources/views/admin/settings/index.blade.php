@@ -18,7 +18,7 @@
                 <p class="text-xs text-slate-300 mt-0.5">এখানে পরিবর্তিত লোগো, নাম, স্বাক্ষর ও সিল সম্পূর্ণ ওয়েবসাইট এবং সদস্য কার্ডে স্বয়ংক্রিয়ভাবে কার্যকর হবে</p>
             </div>
         </div>
-        <div class="flex items-center space-x-2">
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <a href="{{ route('home') }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition flex items-center space-x-1.5 border border-white/10">
                 <i class="fa-solid fa-globe text-amber-400"></i>
                 <span>ওয়েবসাইট প্রিভিউ</span>
@@ -34,22 +34,22 @@
     <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden" x-data="{ currentTab: '{{ $tab ?? 'branding' }}' }">
         
         <!-- Navigation Tabs -->
-        <div class="flex border-b border-slate-200 bg-slate-50/70 px-4 pt-3 gap-2 overflow-x-auto">
-            <button type="button" @click="currentTab = 'branding'" :class="currentTab === 'branding' ? 'border-b-2 border-amber-500 text-slate-900 bg-white font-bold shadow-sm' : 'text-slate-500 hover:text-slate-800'" class="px-5 py-3 rounded-t-2xl text-xs flex items-center space-x-2 transition">
+        <div class="flex border-b border-slate-200 bg-slate-50/70 px-3 sm:px-4 pt-3 gap-1.5 sm:gap-2 overflow-x-auto">
+            <button type="button" @click="currentTab = 'branding'" :class="currentTab === 'branding' ? 'border-b-2 border-amber-500 text-slate-900 bg-white font-bold shadow-sm' : 'text-slate-500 hover:text-slate-800'" class="px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-t-2xl text-xs flex items-center space-x-2 transition whitespace-nowrap flex-shrink-0">
                 <i class="fa-solid fa-palette text-amber-500"></i>
                 <span>লোগো ও ব্র্যান্ডিং</span>
             </button>
-            <button type="button" @click="currentTab = 'idcard'" :class="currentTab === 'idcard' ? 'border-b-2 border-amber-500 text-slate-900 bg-white font-bold shadow-sm' : 'text-slate-500 hover:text-slate-800'" class="px-5 py-3 rounded-t-2xl text-xs flex items-center space-x-2 transition">
+            <button type="button" @click="currentTab = 'idcard'" :class="currentTab === 'idcard' ? 'border-b-2 border-amber-500 text-slate-900 bg-white font-bold shadow-sm' : 'text-slate-500 hover:text-slate-800'" class="px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-t-2xl text-xs flex items-center space-x-2 transition whitespace-nowrap flex-shrink-0">
                 <i class="fa-solid fa-id-badge text-blue-600"></i>
                 <span>আইডি কার্ড ও স্বাক্ষর</span>
             </button>
-            <button type="button" @click="currentTab = 'contact'" :class="currentTab === 'contact' ? 'border-b-2 border-amber-500 text-slate-900 bg-white font-bold shadow-sm' : 'text-slate-500 hover:text-slate-800'" class="px-5 py-3 rounded-t-2xl text-xs flex items-center space-x-2 transition">
+            <button type="button" @click="currentTab = 'contact'" :class="currentTab === 'contact' ? 'border-b-2 border-amber-500 text-slate-900 bg-white font-bold shadow-sm' : 'text-slate-500 hover:text-slate-800'" class="px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-t-2xl text-xs flex items-center space-x-2 transition whitespace-nowrap flex-shrink-0">
                 <i class="fa-solid fa-headset text-emerald-600"></i>
                 <span>যোগাযোগ ও অফিস ঠিকানা</span>
             </button>
         </div>
 
-        <form method="POST" action="{{ route('admin.settings.post') }}" enctype="multipart/form-data" class="p-6 sm:p-8 space-y-6 text-xs">
+        <form method="POST" action="{{ route('admin.settings.post') }}" enctype="multipart/form-data" class="p-4 sm:p-8 space-y-6 text-xs">
             @csrf
             <input type="hidden" name="tab" :value="currentTab">
 
@@ -66,11 +66,11 @@
                         </label>
                         <p class="text-[11px] text-slate-500 mb-3">পিএনজি (PNG) বা স্বচ্ছ ব্যাকগ্রাউন্ডের উচ্চ রেজোলিউশন লোগো আপলোড করুন।</p>
                         
-                        <div class="flex items-center space-x-4 mb-3">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:space-x-4 mb-3">
                             <div class="w-20 h-20 rounded-2xl bg-white border border-slate-300 p-2 shadow-sm flex items-center justify-center flex-shrink-0">
                                 <img src="{{ $siteLogo }}" alt="Current Logo" class="max-h-full max-w-full object-contain">
                             </div>
-                            <div class="flex-grow">
+                            <div class="flex-grow w-full overflow-hidden">
                                 <input type="file" name="site_logo" accept="image/*" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-400 file:text-slate-950 hover:file:bg-amber-300">
                                 <span class="text-[10px] text-slate-400 mt-1 block">সমর্থিত ফরম্যাট: PNG, JPG, SVG, WebP (সর্বোচ্চ ২ মেগাবাইট)</span>
                             </div>
@@ -91,11 +91,11 @@
                         </label>
                         <p class="text-[11px] text-slate-500 mb-3">ব্রাউজারের ট্যাব এবং মোবাইল PWA অ্যাপ আইকন হিসেবে প্রদর্শিত হবে।</p>
                         
-                        <div class="flex items-center space-x-4 mb-3">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:space-x-4 mb-3">
                             <div class="w-16 h-16 rounded-2xl bg-white border border-slate-300 p-2 shadow-sm flex items-center justify-center flex-shrink-0">
                                 <img src="{{ $siteFavicon }}" alt="Favicon" class="max-h-full max-w-full object-contain">
                             </div>
-                            <div class="flex-grow">
+                            <div class="flex-grow w-full overflow-hidden">
                                 <input type="file" name="site_favicon" accept="image/*" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500">
                                 <span class="text-[10px] text-slate-400 mt-1 block">সাইজ: 192x192 বা 512x512 PNG বা ICO ফরম্যাট</span>
                             </div>
@@ -186,7 +186,7 @@
                             @if($authorizedSignatureUrl)
                                 <img src="{{ $authorizedSignatureUrl }}" alt="Signature" class="max-h-full max-w-full object-contain">
                             @else
-                                <img src="{{ asset('images/chairman_signature.png') }}" alt="Default Signature" class="max-h-full max-w-full object-contain">
+                                <img src="{{ asset('images/chairman_signature_crop.png') }}" alt="Default Signature" class="max-h-full max-w-full object-contain">
                             @endif
                         </div>
                         <div class="flex-grow w-full">

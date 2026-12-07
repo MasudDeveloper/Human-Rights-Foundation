@@ -7,7 +7,7 @@
 <div class="max-w-5xl mx-auto space-y-6">
 
     <!-- Top Action Links -->
-    <div class="flex items-center justify-between">
+    <div class="flex flex-wrap items-center justify-between gap-2">
         <a href="{{ route('admin.id_cards') }}" class="inline-flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-slate-900 bg-white px-3.5 py-2 rounded-xl border border-slate-200 transition shadow-sm">
             <i class="fa-solid fa-arrow-left"></i>
             <span>সকল আইডি কার্ড তালিকায় ফিরুন</span>
@@ -355,7 +355,7 @@
                             সাবমিট করার সাথে সাথে সম্পূর্ণ আইডি কার্ড ভিউ এবং প্রিন্ট বাটন প্রদর্শিত হবে।
                         </span>
 
-                        <div class="flex items-center space-x-3 w-full sm:w-auto">
+                        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 sm:space-x-3 w-full sm:w-auto">
                             <a href="{{ route('admin.id_cards') }}" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-bold transition text-center">
                                 বাতিল
                             </a>

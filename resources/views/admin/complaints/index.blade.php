@@ -7,7 +7,7 @@
 <div class="space-y-6">
 
     <!-- Search & Filter Bar -->
-    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-center">
+    <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center">
         <!-- Status Tabs -->
         <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
             <a href="{{ route('admin.complaints') }}" class="px-3 py-1.5 rounded-lg {{ !request('status') ? 'bg-slate-900 text-amber-400' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">সকল</a>
@@ -34,7 +34,40 @@
     <!-- Complaints Table -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         @if($complaints->count() > 0)
-            <div class="overflow-x-auto">
+            <!-- Mobile Card List -->
+            <div class="md:hidden divide-y divide-slate-100">
+                @foreach($complaints as $c)
+                    <div class="p-4 space-y-2.5 text-xs">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="font-mono font-bold text-slate-500 text-[11px]">#{{ $c->id }} • {{ $c->created_at ? $c->created_at->format('d/m/Y') : $c->time }}</span>
+                                <h4 class="font-bold text-slate-900 text-sm truncate mt-0.5">{{ $c->name }}</h4>
+                                <p class="text-[11px] font-medium text-amber-700">{{ $c->complaint_type }}</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border flex-shrink-0 {{ $c->status_badge['bg'] }}">
+                                {{ $c->status_badge['label'] }}
+                            </span>
+                        </div>
+                        <div class="text-[11px] text-slate-500 space-y-1 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                            <div class="flex justify-between gap-2">
+                                <span class="font-mono"><i class="fa-solid fa-phone mr-1 text-slate-400"></i>{{ $c->phone_number }}</span>
+                                <span class="font-mono font-semibold text-brand-800">TrxID: {{ $c->transaction_id }}</span>
+                            </div>
+                            <div class="truncate"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i>{{ $c->district }}, {{ $c->thana }}</div>
+                        </div>
+                        <div class="flex items-center gap-2 pt-1">
+                            <a href="{{ route('admin.complaints.show', $c->id) }}" class="flex-1 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-center transition">
+                                <i class="fa-solid fa-gear mr-1"></i>ব্যবস্থাপনা
+                            </a>
+                            <a href="{{ route('complaint.print', $c->id) }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition" title="প্রিন্ট">
+                                <i class="fa-solid fa-print"></i>
+                            </a>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-left text-xs">
                     <thead class="bg-slate-50 text-slate-500 border-b border-slate-100">
                         <tr>

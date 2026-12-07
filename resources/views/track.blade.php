@@ -77,41 +77,41 @@
                         };
                     @endphp
 
-                    <div class="relative flex items-center justify-between">
+                    <div class="relative flex items-start justify-between">
                         <!-- Progress Line -->
-                        <div class="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-slate-200 w-full z-0"></div>
-                        <div class="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-emerald-500 z-0 transition-all duration-500" style="width: {{ ($step - 1) * 33.33 }}%;"></div>
+                        <div class="absolute left-4 right-4 top-4 h-1 bg-slate-200 z-0"></div>
+                        <div class="absolute left-4 top-4 h-1 bg-emerald-500 z-0 transition-all duration-500" style="width: calc({{ ($step - 1) * 33.33 }}% - {{ ($step - 1) > 0 ? '8px' : '0px' }});"></div>
 
                         <!-- Step 1 -->
-                        <div class="relative z-10 flex flex-col items-center">
+                        <div class="relative z-10 flex-1 flex flex-col items-center text-center px-0.5">
                             <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold {{ $step >= 1 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500' }}">
                                 <i class="fa-solid fa-check"></i>
                             </div>
-                            <span class="text-[11px] font-semibold mt-2 text-slate-700">জমা হয়েছে</span>
+                            <span class="text-[10px] sm:text-[11px] font-semibold mt-2 text-slate-700 leading-tight">জমা হয়েছে</span>
                         </div>
 
                         <!-- Step 2 -->
-                        <div class="relative z-10 flex flex-col items-center">
+                        <div class="relative z-10 flex-1 flex flex-col items-center text-center px-0.5">
                             <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold {{ $step >= 2 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500' }}">
                                 @if($step >= 2)<i class="fa-solid fa-check"></i>@else 2 @endif
                             </div>
-                            <span class="text-[11px] font-semibold mt-2 text-slate-700">যাচাই ও অনুমোদন</span>
+                            <span class="text-[10px] sm:text-[11px] font-semibold mt-2 text-slate-700 leading-tight">যাচাই ও অনুমোদন</span>
                         </div>
 
                         <!-- Step 3 -->
-                        <div class="relative z-10 flex flex-col items-center">
+                        <div class="relative z-10 flex-1 flex flex-col items-center text-center px-0.5">
                             <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold {{ $step >= 3 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500' }}">
                                 @if($step >= 3)<i class="fa-solid fa-check"></i>@else 3 @endif
                             </div>
-                            <span class="text-[11px] font-semibold mt-2 text-slate-700">মাঠপর্যায়ে তদন্ত</span>
+                            <span class="text-[10px] sm:text-[11px] font-semibold mt-2 text-slate-700 leading-tight">মাঠপর্যায়ে তদন্ত</span>
                         </div>
 
                         <!-- Step 4 -->
-                        <div class="relative z-10 flex flex-col items-center">
+                        <div class="relative z-10 flex-1 flex flex-col items-center text-center px-0.5">
                             <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold {{ $step >= 4 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500' }}">
                                 @if($step >= 4)<i class="fa-solid fa-check"></i>@else 4 @endif
                             </div>
-                            <span class="text-[11px] font-semibold mt-2 text-slate-700">আইনি নিষ্পত্তি</span>
+                            <span class="text-[10px] sm:text-[11px] font-semibold mt-2 text-slate-700 leading-tight">আইনি নিষ্পত্তি</span>
                         </div>
                     </div>
                 </div>

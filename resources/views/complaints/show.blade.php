@@ -13,7 +13,7 @@
                 <h1 class="text-xl sm:text-2xl font-bold mt-1">{{ $complaint->name }}</h1>
                 <p class="text-xs text-slate-300 font-medium mt-0.5"><i class="fa-solid fa-tag text-amber-400 mr-1.5"></i>{{ $complaint->complaint_type }}</p>
             </div>
-            <div class="flex items-center space-x-3">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold border {{ $complaint->status_badge['bg'] }}">
                     {{ $complaint->status_badge['label'] }}
                 </span>
@@ -135,7 +135,7 @@
             </div>
         </div>
 
-        <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center text-xs">
+        <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-between items-center gap-3 text-xs">
             <a href="{{ route('dashboard') }}" class="text-slate-600 hover:text-slate-900 font-semibold flex items-center">
                 <i class="fa-solid fa-arrow-left mr-1.5"></i>ড্যাশবোর্ডে ফিরে যান
             </a>

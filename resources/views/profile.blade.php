@@ -46,7 +46,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-center text-xs">
                     <span class="block text-slate-500 mb-2">NID সামনের পাতা</span>
-                    @if($user->nid_front_image)
+                    @if($user->nid_front_image && file_exists(public_path($user->nid_front_image)))
                         <img src="{{ asset($user->nid_front_image) }}" class="h-40 mx-auto object-contain border rounded-lg shadow-sm">
                     @else
                         <p class="text-slate-400 py-10">ছবি নেই</p>
@@ -54,7 +54,7 @@
                 </div>
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-center text-xs">
                     <span class="block text-slate-500 mb-2">NID পিছনের পাতা</span>
-                    @if($user->nid_back_image)
+                    @if($user->nid_back_image && file_exists(public_path($user->nid_back_image)))
                         <img src="{{ asset($user->nid_back_image) }}" class="h-40 mx-auto object-contain border rounded-lg shadow-sm">
                     @else
                         <p class="text-slate-400 py-10">ছবি নেই</p>

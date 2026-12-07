@@ -381,7 +381,32 @@
         }
 
         /* Responsive adjustments for mobile/narrow viewports */
-        @media (max-width: 640px) {
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 12px;
+                overflow-x: hidden;
+            }
+            .btn-action-bar {
+                position: static;
+                width: 100%;
+                max-width: 860px;
+                margin: 0 auto 14px auto;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+            .btn-print, .btn-back {
+                padding: 9px 14px;
+                font-size: 12px;
+                flex: 1;
+                justify-content: center;
+            }
+            .print-container {
+                padding: 18px 14px;
+                overflow-x: hidden;
+            }
+            .watermark {
+                width: 220px;
+            }
             .header-top {
                 flex-direction: column;
                 text-align: center;
@@ -398,6 +423,33 @@
             }
             .header-text-col {
                 order: 2;
+            }
+            .org-name-en {
+                font-size: 15px;
+            }
+            .org-name-bn {
+                font-size: 14px;
+            }
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                width: 100%;
+            }
+            th, td {
+                padding: 6px 8px;
+                font-size: 11px;
+                word-break: break-word;
+            }
+            .signature-area {
+                flex-direction: column;
+                align-items: center;
+                gap: 24px;
+                margin-top: 24px;
+            }
+            .signature-box {
+                width: 100%;
+                max-width: 240px;
             }
         }
 

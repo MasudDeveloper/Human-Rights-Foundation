@@ -18,15 +18,15 @@
                 @endif
                 <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-brand-950"></span>
             </div>
-            <div>
-                <div class="flex items-center space-x-2">
-                    <h1 class="text-xl sm:text-2xl font-bold text-white">{{ $user->name }}</h1>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ভেরিফাইড নাগরিক</span>
+            <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <h1 class="text-lg sm:text-2xl font-bold text-white truncate">{{ $user->name }}</h1>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex-shrink-0">ভেরিফাইড নাগরিক</span>
                 </div>
-                <p class="text-xs text-slate-300 mt-1 flex items-center space-x-3">
-                    <span><i class="fa-solid fa-phone mr-1 text-slate-400"></i>{{ $user->number }}</span>
-                    <span>•</span>
-                    <span><i class="fa-solid fa-id-card mr-1 text-slate-400"></i>NID: {{ $user->nid_number }}</span>
+                <p class="text-xs text-slate-300 mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                    <span class="font-mono"><i class="fa-solid fa-phone mr-1 text-slate-400"></i>{{ $user->number }}</span>
+                    <span class="hidden sm:inline">•</span>
+                    <span class="font-mono"><i class="fa-solid fa-id-card mr-1 text-slate-400"></i>NID: {{ $user->nid_number }}</span>
                 </p>
             </div>
         </div>
@@ -100,7 +100,33 @@
         </div>
 
         @if($complaints->count() > 0)
-            <div class="overflow-x-auto">
+            <!-- Mobile Card List -->
+            <div class="md:hidden divide-y divide-slate-100 text-xs">
+                @foreach($complaints as $c)
+                    <div class="p-4 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="font-mono font-bold text-slate-400 text-[11px]">#{{ $c->id }} • {{ $c->created_at ? $c->created_at->format('d M, Y') : $c->time }}</span>
+                                <h4 class="font-bold text-slate-900 text-sm truncate mt-0.5">{{ $c->complaint_type }}</h4>
+                                <p class="text-[11px] text-slate-500">{{ $c->district }}, {{ $c->thana }}</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border flex-shrink-0 {{ $c->status_badge['bg'] }}">
+                                {{ $c->status_badge['label'] }}
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2 pt-1">
+                            <a href="{{ route('complaints.show', $c->id) }}" class="flex-1 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 font-bold text-center transition">
+                                <i class="fa-solid fa-eye mr-1"></i>বিস্তারিত
+                            </a>
+                            <a href="{{ route('complaint.print', $c->id) }}" target="_blank" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition" title="প্রিন্ট">
+                                <i class="fa-solid fa-print"></i>
+                            </a>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-left text-xs">
                     <thead class="bg-slate-50 text-slate-500 border-b border-slate-100">
                         <tr>
@@ -159,7 +185,7 @@
             </div>
             <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
                 @foreach($memberships as $m)
-                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex justify-between items-center">
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                         <div>
                             <span class="text-[10px] text-slate-400 font-mono">আবেদন #{{ $m->id }}</span>
                             <h4 class="text-sm font-bold text-slate-800">{{ $m->bangla_name }}</h4>
@@ -168,7 +194,7 @@
                                 {{ $m->status_badge['label'] }}
                             </span>
                         </div>
-                        <div class="space-y-1.5 text-right">
+                        <div class="space-y-1.5 text-center sm:text-right w-full sm:w-auto">
                             @if($m->status === 'approved' || $m->member_id_card_number)
                                 <a href="{{ route('member.id_card', $m->id) }}" target="_blank" class="block px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-bold shadow-sm transition">
                                     <i class="fa-solid fa-id-card mr-1"></i>ডিজিটাল আইডি কার্ড

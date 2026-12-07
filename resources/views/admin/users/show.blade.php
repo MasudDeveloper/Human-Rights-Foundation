@@ -8,20 +8,20 @@
 
     <!-- User Header Card -->
     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div class="flex items-center space-x-4">
+        <div class="flex items-center space-x-3 sm:space-x-4 min-w-0">
             @if($user->profile_image)
-                <img src="{{ asset($user->profile_image) }}" class="w-16 h-16 rounded-2xl object-cover border-2 border-slate-300 shadow">
+                <img src="{{ asset($user->profile_image) }}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-slate-300 shadow flex-shrink-0">
             @else
-                <div class="w-16 h-16 rounded-2xl bg-amber-400 text-slate-900 font-bold flex items-center justify-center text-2xl">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-amber-400 text-slate-900 font-bold flex items-center justify-center text-2xl flex-shrink-0">
                     {{ mb_substr($user->name, 0, 1) }}
                 </div>
             @endif
-            <div>
+            <div class="min-w-0">
                 <span class="text-xs text-slate-400 font-mono">নাগরিক আইডি: #{{ $user->id }}</span>
-                <h2 class="text-xl font-bold text-slate-900">{{ $user->name }}</h2>
-                <p class="text-xs text-slate-500 mt-0.5">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 truncate">{{ $user->name }}</h2>
+                <p class="text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 break-all">
                     <span class="font-mono text-brand-900 font-semibold"><i class="fa-solid fa-phone mr-1"></i>{{ $user->number }}</span>
-                    <span class="mx-2">•</span>
+                    <span class="hidden sm:inline">•</span>
                     <span><i class="fa-solid fa-envelope mr-1"></i>{{ $user->email }}</span>
                 </p>
             </div>
@@ -58,7 +58,7 @@
             <!-- NID Front -->
             <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 text-center">
                 <span class="block text-xs font-bold text-slate-700 mb-2">NID সামনের পাতা</span>
-                @if($user->nid_front_image)
+                @if($user->nid_front_image && file_exists(public_path($user->nid_front_image)))
                     <a href="{{ asset($user->nid_front_image) }}" target="_blank" class="block group">
                         <img src="{{ asset($user->nid_front_image) }}" alt="NID Front" class="max-h-64 mx-auto rounded-lg object-contain border shadow-sm group-hover:opacity-90 transition">
                         <span class="text-[11px] text-blue-600 font-semibold mt-2 inline-block"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>পূর্ণ আকারে দেখতে ক্লিক করুন</span>
@@ -71,7 +71,7 @@
             <!-- NID Back -->
             <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 text-center">
                 <span class="block text-xs font-bold text-slate-700 mb-2">NID পিছনের পাতা</span>
-                @if($user->nid_back_image)
+                @if($user->nid_back_image && file_exists(public_path($user->nid_back_image)))
                     <a href="{{ asset($user->nid_back_image) }}" target="_blank" class="block group">
                         <img src="{{ asset($user->nid_back_image) }}" alt="NID Back" class="max-h-64 mx-auto rounded-lg object-contain border shadow-sm group-hover:opacity-90 transition">
                         <span class="text-[11px] text-blue-600 font-semibold mt-2 inline-block"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>পূর্ণ আকারে দেখতে ক্লিক করুন</span>
@@ -95,7 +95,23 @@
             এই নাগরিক কর্তৃক দায়েরকৃত অভিযোগসমূহ ({{ $user->complaints->count() }} টি)
         </div>
         @if($user->complaints->count() > 0)
-            <div class="overflow-x-auto text-xs">
+            <!-- Mobile Card List -->
+            <div class="md:hidden divide-y divide-slate-100 text-xs">
+                @foreach($user->complaints as $c)
+                    <div class="p-4 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <span class="font-mono font-bold text-slate-500">#{{ $c->id }} • {{ $c->created_at ? $c->created_at->format('d/m/Y') : $c->time }}</span>
+                            <h4 class="font-bold text-slate-900 truncate mt-0.5">{{ $c->complaint_type }}</h4>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border mt-1 {{ $c->status_badge['bg'] }}">
+                                {{ $c->status_badge['label'] }}
+                            </span>
+                        </div>
+                        <a href="{{ route('admin.complaints.show', $c->id) }}" class="px-3 py-1.5 rounded-lg bg-slate-900 text-amber-400 font-bold text-[11px] flex-shrink-0">ব্যবস্থাপনা</a>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="hidden md:block overflow-x-auto text-xs">
                 <table class="w-full text-left">
                     <thead class="bg-slate-50 text-slate-500 border-b">
                         <tr>

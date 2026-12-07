@@ -17,7 +17,33 @@
 
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
         @if($complaints->count() > 0)
-            <div class="overflow-x-auto">
+            <!-- Mobile Card List -->
+            <div class="md:hidden divide-y divide-slate-100 text-xs">
+                @foreach($complaints as $c)
+                    <div class="p-4 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="font-mono font-bold text-slate-500 text-[11px]">#{{ $c->id }} • {{ $c->created_at ? $c->created_at->format('d M, Y') : $c->time }}</span>
+                                <h4 class="font-bold text-slate-900 text-sm truncate mt-0.5">{{ $c->complaint_type }}</h4>
+                                <p class="text-[11px] text-slate-500">{{ $c->district }}, {{ $c->thana }} • আসামি: {{ $c->accuseds->count() }} জন</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border flex-shrink-0 {{ $c->status_badge['bg'] }}">
+                                {{ $c->status_badge['label'] }}
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2 pt-1">
+                            <a href="{{ route('complaints.show', $c->id) }}" class="flex-1 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 font-bold text-center transition">
+                                <i class="fa-solid fa-eye mr-1"></i>বিস্তারিত
+                            </a>
+                            <a href="{{ route('complaint.print', $c->id) }}" target="_blank" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition" title="প্রিন্ট">
+                                <i class="fa-solid fa-print"></i>
+                            </a>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-left text-xs">
                     <thead class="bg-slate-50 text-slate-500 border-b border-slate-100">
                         <tr>
