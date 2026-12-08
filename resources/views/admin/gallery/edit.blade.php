@@ -58,13 +58,13 @@
                 <!-- Title -->
                 <div>
                     <label for="title" class="block text-xs font-bold text-slate-700 mb-1.5">
-                        ছবির শিরোনাম <span class="text-rose-500">*</span>
+                        ছবির শিরোনাম (ঐচ্ছিক)
                     </label>
                     <input type="text" 
                            name="title" 
                            id="title" 
                            value="{{ old('title', $photo->title) }}" 
-                           required 
+                           placeholder="না দিলেও চলবে" 
                            class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition">
                     @error('title')
                         <p class="text-xs text-rose-500 mt-1 font-semibold">{{ $message }}</p>
@@ -74,7 +74,7 @@
                 <!-- Category -->
                 <div>
                     <label for="category" class="block text-xs font-bold text-slate-700 mb-1.5">
-                        ক্যাটাগরি / ইভেন্ট
+                        ক্যাটাগরি / ইভেন্ট (ঐচ্ছিক)
                     </label>
                     <input type="text" 
                            name="category" 

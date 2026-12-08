@@ -25,13 +25,13 @@
                     ছবি নির্বাচন করুন <span class="text-rose-500">*</span>
                 </label>
 
-                <div class="relative border-2 border-dashed border-slate-300 hover:border-amber-500 rounded-2xl p-6 text-center transition bg-slate-50/50 cursor-pointer" id="dropArea" onclick="document.getElementById('galleryImageInput').click()">
+                <label for="galleryImageInput" class="block relative border-2 border-dashed border-slate-300 hover:border-amber-500 rounded-2xl p-6 text-center transition bg-slate-50/50 cursor-pointer" id="dropArea">
                     <!-- Real File Input -->
                     <input type="file" 
                            name="image" 
                            id="galleryImageInput" 
                            accept="image/*" 
-                           class="hidden"
+                           class="sr-only"
                            onchange="handleImageSelection(event)">
 
                     <!-- Preview Container -->
@@ -41,9 +41,9 @@
                             <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200" id="fileStatusBadge">
                                 ছবি প্রস্তুত
                             </span>
-                            <button type="button" onclick="event.stopPropagation(); document.getElementById('galleryImageInput').click()" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition inline-block">
                                 <i class="fa-solid fa-arrows-rotate mr-1"></i>ছবি পরিবর্তন করুন
-                            </button>
+                            </span>
                         </div>
                     </div>
 
@@ -61,7 +61,7 @@
                         <div class="w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
                         <p class="text-xs font-bold text-amber-600">ছবি অপ্টিমাইজ করা হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</p>
                     </div>
-                </div>
+                </label>
 
                 <p id="imageErrorLabel" class="text-xs text-rose-500 mt-1.5 font-semibold hidden"></p>
                 @error('image')
@@ -74,14 +74,13 @@
                 <!-- Title -->
                 <div>
                     <label for="title" class="block text-xs font-bold text-slate-700 mb-1.5">
-                        ছবির শিরোনাম <span class="text-rose-500">*</span>
+                        ছবির শিরোনাম (ঐচ্ছিক)
                     </label>
                     <input type="text" 
                            name="title" 
                            id="title" 
                            value="{{ old('title') }}" 
-                           required 
-                           placeholder="উদাঃ কেন্দ্রীয় প্রতিনিধি সম্মেলন ২০২৬" 
+                           placeholder="উদাঃ কেন্দ্রীয় প্রতিনিধি সম্মেলন ২০২৬ (না দিলেও চলবে)" 
                            class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition">
                     @error('title')
                         <p class="text-xs text-rose-500 mt-1 font-semibold">{{ $message }}</p>
@@ -91,14 +90,14 @@
                 <!-- Category -->
                 <div>
                     <label for="category" class="block text-xs font-bold text-slate-700 mb-1.5">
-                        ক্যাটাগরি / ইভেন্ট
+                        ক্যাটাগরি / ইভেন্ট (ঐচ্ছিক)
                     </label>
                     <input type="text" 
                            name="category" 
                            id="category" 
                            list="categorySuggestions"
-                           value="{{ old('category', 'কার্যক্রম') }}" 
-                           placeholder="ক্যাটাগরি লিখুন বা বাছাই করুন" 
+                           value="{{ old('category') }}" 
+                           placeholder="ক্যাটাগরি লিখুন বা বাছাই করুন (ঐচ্ছিক)" 
                            class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition">
                     <datalist id="categorySuggestions">
                         <option value="সম্মেলন ও সভা">

@@ -503,7 +503,7 @@
 </section>
 @endif
 
-<!-- Recent Photo Gallery Section -->
+<!-- Recent Photo Gallery Section (Auto-Sliding 4-Image Carousel) -->
 @if(isset($recentPhotos) && $recentPhotos->count() > 0)
 <section class="py-12 bg-white border-t border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -512,39 +512,150 @@
                 <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">সাম্প্রতিক ফটো গ্যালারি</h2>
                 <p class="text-xs sm:text-sm text-slate-500 mt-0.5">সংস্থার বিভিন্ন কার্যক্রম ও কর্মসূচির চিত্র</p>
             </div>
-            <a href="{{ route('gallery') }}" class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-bold transition shadow-sm">
-                <span>সব ছবি দেখুন</span>
-                <i class="fa-solid fa-arrow-right text-[10px]"></i>
-            </a>
+            <div class="flex items-center gap-2">
+                @if($recentPhotos->count() > 1)
+                    <button type="button" id="galleryPrevBtn" aria-label="পূর্বের ছবি" class="w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 flex items-center justify-center transition shadow-xs cursor-pointer">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                    <button type="button" id="galleryNextBtn" aria-label="পরের ছবি" class="w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 flex items-center justify-center transition shadow-xs cursor-pointer">
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                @endif
+                <a href="{{ route('gallery') }}" class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-bold transition shadow-sm">
+                    <span>সব ছবি দেখুন</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-            @foreach($recentPhotos as $rp)
-                <a href="{{ route('gallery') }}" class="group bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
-                    <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
-                        <img src="{{ $rp->image_url }}" alt="{{ $rp->title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        @if($rp->category)
-                            <span class="absolute top-2 left-2 bg-slate-950/75 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded backdrop-blur-xs">
-                                {{ $rp->category }}
-                            </span>
-                        @endif
+        <div id="homeGalleryCarousel" class="relative overflow-hidden">
+            <div id="homeGalleryTrack" class="flex -mx-2 transition-transform duration-700 ease-out will-change-transform">
+                @foreach($recentPhotos as $rp)
+                    <div class="gallery-slide-item w-full sm:w-1/2 lg:w-1/4 flex-shrink-0 px-2">
+                        <a href="{{ route('gallery') }}" class="group bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full">
+                            <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                                <img src="{{ $rp->image_url }}" alt="{{ $rp->title ?: 'গ্যালারি ছবি' }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                @if($rp->category)
+                                    <span class="absolute top-2 left-2 bg-slate-950/75 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded backdrop-blur-xs">
+                                        {{ $rp->category }}
+                                    </span>
+                                @endif
+                            </div>
+                            @if($rp->title || $rp->formatted_date)
+                                <div class="p-3 flex-grow flex flex-col justify-between">
+                                    @if($rp->title)
+                                        <h3 class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-amber-600 transition line-clamp-1">
+                                            {{ $rp->title }}
+                                        </h3>
+                                    @endif
+                                    @if($rp->formatted_date)
+                                        <p class="text-[11px] text-slate-400 {{ $rp->title ? 'mt-1' : '' }} flex items-center">
+                                            <i class="fa-regular fa-calendar mr-1.5 text-amber-500"></i>
+                                            {{ $rp->formatted_date }}
+                                        </p>
+                                    @endif
+                                </div>
+                            @endif
+                        </a>
                     </div>
-                    <div class="p-3 flex-grow flex flex-col justify-between">
-                        <h3 class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-amber-600 transition line-clamp-1">
-                            {{ $rp->title }}
-                        </h3>
-                        @if($rp->formatted_date)
-                            <p class="text-[11px] text-slate-400 mt-1 flex items-center">
-                                <i class="fa-regular fa-calendar mr-1.5 text-amber-500"></i>
-                                {{ $rp->formatted_date }}
-                            </p>
-                        @endif
-                    </div>
-                </a>
-            @endforeach
+                @endforeach
+            </div>
         </div>
     </div>
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const carousel = document.getElementById('homeGalleryCarousel');
+    const track = document.getElementById('homeGalleryTrack');
+    if (!carousel || !track) return;
+
+    const origSlides = Array.from(track.querySelectorAll('.gallery-slide-item'));
+    const total = origSlides.length;
+    if (total <= 1) return;
+
+    function getVisibleCount() {
+        if (window.innerWidth >= 1024) return 4;
+        if (window.innerWidth >= 640) return 2;
+        return 1;
+    }
+
+    // Clone up to 4 slides at the end for seamless infinite one-by-one sliding
+    const cloneCount = Math.min(4, total);
+    for (let i = 0; i < cloneCount; i++) {
+        const clone = origSlides[i].cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        track.appendChild(clone);
+    }
+
+    let currentIndex = 0;
+    let isTransitioning = false;
+    let autoTimer = null;
+
+    function updatePosition(animate = true) {
+        const visible = getVisibleCount();
+        const stepPercent = 100 / visible;
+        track.style.transition = animate ? 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+        track.style.transform = `translate3d(-${currentIndex * stepPercent}%, 0, 0)`;
+    }
+
+    function nextSlide() {
+        if (isTransitioning) return;
+        const visible = getVisibleCount();
+        if (total <= visible && total <= 1) return;
+        isTransitioning = true;
+        currentIndex++;
+        updatePosition(true);
+    }
+
+    function prevSlide() {
+        if (isTransitioning) return;
+        if (currentIndex <= 0) {
+            currentIndex = total;
+            updatePosition(false);
+            // Force reflow before animating backwards
+            void track.offsetWidth;
+        }
+        isTransitioning = true;
+        currentIndex--;
+        updatePosition(true);
+    }
+
+    track.addEventListener('transitionend', () => {
+        isTransitioning = false;
+        if (currentIndex >= total) {
+            currentIndex = 0;
+            updatePosition(false);
+        }
+    });
+
+    function startAuto() {
+        stopAuto();
+        const visible = getVisibleCount();
+        if (total > visible || total > 1) {
+            autoTimer = setInterval(nextSlide, 3000);
+        }
+    }
+
+    function stopAuto() {
+        if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = null;
+        }
+    }
+
+    const prevBtn = document.getElementById('galleryPrevBtn');
+    const nextBtn = document.getElementById('galleryNextBtn');
+    if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); startAuto(); });
+
+    carousel.addEventListener('mouseenter', stopAuto);
+    carousel.addEventListener('mouseleave', startAuto);
+    window.addEventListener('resize', () => updatePosition(false));
+
+    startAuto();
+});
+</script>
 @endif
 
 @endsection

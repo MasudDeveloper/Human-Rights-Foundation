@@ -939,7 +939,7 @@ class AdminController extends Controller
     public function storeGallery(Request $request)
     {
         $request->validate([
-            'title' => 'required|string|max:255',
+            'title' => 'nullable|string|max:255',
             'category' => 'nullable|string|max:100',
             'image' => 'required|image|max:30720',
             'event_date' => 'nullable|date',
@@ -952,8 +952,8 @@ class AdminController extends Controller
         ]);
 
         $photo = new Gallery();
-        $photo->title = $request->title;
-        $photo->category = $request->filled('category') ? $request->category : 'কার্যক্রম';
+        $photo->title = $request->filled('title') ? $request->title : null;
+        $photo->category = $request->filled('category') ? $request->category : null;
         $photo->description = $request->description;
         $photo->event_date = $request->event_date;
         $photo->sort_order = $request->filled('sort_order') ? (int) $request->sort_order : 0;
@@ -986,7 +986,7 @@ class AdminController extends Controller
         $photo = Gallery::findOrFail($id);
 
         $request->validate([
-            'title' => 'required|string|max:255',
+            'title' => 'nullable|string|max:255',
             'category' => 'nullable|string|max:100',
             'image' => 'nullable|image|max:30720',
             'event_date' => 'nullable|date',
@@ -994,8 +994,8 @@ class AdminController extends Controller
             'description' => 'nullable|string',
         ]);
 
-        $photo->title = $request->title;
-        $photo->category = $request->filled('category') ? $request->category : 'কার্যক্রম';
+        $photo->title = $request->filled('title') ? $request->title : null;
+        $photo->category = $request->filled('category') ? $request->category : null;
         $photo->description = $request->description;
         $photo->event_date = $request->event_date;
         $photo->sort_order = $request->filled('sort_order') ? (int) $request->sort_order : 0;

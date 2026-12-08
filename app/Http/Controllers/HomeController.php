@@ -28,8 +28,8 @@ class HomeController extends Controller
         // Recent public notices for homepage
         $recentNotices = Notice::active()->orderBy('published_date', 'desc')->take(4)->get();
 
-        // Recent gallery photos for homepage preview
-        $recentPhotos = Gallery::active()->orderBy('sort_order', 'asc')->orderBy('event_date', 'desc')->orderBy('id', 'desc')->take(6)->get();
+        // All active gallery photos for homepage auto-slider
+        $recentPhotos = Gallery::active()->orderBy('sort_order', 'asc')->orderBy('event_date', 'desc')->orderBy('id', 'desc')->get();
 
         return view('home', compact('stats', 'recentComplaints', 'recentNotices', 'recentPhotos'));
     }
