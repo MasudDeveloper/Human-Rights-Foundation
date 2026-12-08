@@ -164,4 +164,9 @@ class HomeController extends Controller
 
         return view('videos', compact('videos', 'categories', 'currentCategory'));
     }
+
+    public function welcomeCard()
+    {
+        return view('welcome_card');
+    }
 }

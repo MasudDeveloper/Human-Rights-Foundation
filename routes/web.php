@@ -47,6 +47,7 @@ Route::get('/notices', [HomeController::class, 'notices'])->name('notices');
 Route::get('/notices/{id}', [HomeController::class, 'noticeDetail'])->name('notices.show');
 Route::get('/gallery', [HomeController::class, 'gallery'])->name('gallery');
 Route::get('/videos', [HomeController::class, 'videos'])->name('videos');
+Route::get('/welcome-card', [HomeController::class, 'welcomeCard'])->name('welcome.card');
 
 // Public printable & ID Card views
 Route::get('/complaint/{id}/print', [ComplaintController::class, 'printView'])->name('complaint.print');

@@ -294,6 +294,11 @@
                         <span>ভিডিও</span>
                     </a>
 
+                    <a href="{{ route('welcome.card') }}" class="px-2.5 lg:px-3 py-1.5 rounded-lg transition flex items-center space-x-1.5 {{ request()->routeIs('welcome.card') ? 'bg-amber-400 text-slate-950 shadow-sm' : 'text-slate-200 hover:text-white hover:bg-white/10' }}">
+                        <i class="fa-solid fa-award text-[11px] text-amber-400"></i>
+                        <span>অভিনন্দন কার্ড</span>
+                    </a>
+
                     <a href="{{ !empty($siteSettings['news_link']) ? $siteSettings['news_link'] : 'https://bnews24.com/?p=40163' }}" target="_blank" rel="noopener noreferrer" class="px-2.5 lg:px-3 py-1.5 rounded-lg transition flex items-center space-x-1.5 text-slate-200 hover:text-white hover:bg-white/10">
                         <i class="fa-solid fa-newspaper text-amber-400 text-[11px]"></i>
                         <span>সারা দেশের খবর</span>
@@ -449,6 +454,10 @@
                                 <i class="fa-solid fa-circle-play w-6 text-sm {{ request()->routeIs('videos') ? 'text-slate-950' : 'text-rose-400' }}"></i>
                                 <span>ভিডিও গ্যালারি</span>
                             </a>
+                            <a href="{{ route('welcome.card') }}" class="flex items-center px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('welcome.card') ? 'bg-amber-400 text-slate-950 shadow-sm' : 'text-slate-200 hover:bg-white/10' }}">
+                                <i class="fa-solid fa-award w-6 text-sm {{ request()->routeIs('welcome.card') ? 'text-slate-950' : 'text-amber-400' }}"></i>
+                                <span>অভিনন্দন কার্ড</span>
+                            </a>
                             <a href="{{ !empty($siteSettings['news_link']) ? $siteSettings['news_link'] : 'https://bnews24.com/?p=40163' }}" target="_blank" rel="noopener noreferrer" class="flex items-center px-3.5 py-2.5 rounded-xl transition text-slate-200 hover:bg-white/10">
                                 <i class="fa-solid fa-newspaper w-6 text-sm text-amber-400"></i>
                                 <span>সারা দেশের খবর</span>
@@ -573,6 +582,7 @@
                         <li><a href="{{ route('notices') }}" class="hover:text-amber-300 transition flex items-center"><i class="fa-solid fa-angle-right mr-1.5 text-slate-600"></i>জরুরি নোটিশ বোর্ড</a></li>
                         <li><a href="{{ route('gallery') }}" class="hover:text-amber-300 transition flex items-center"><i class="fa-solid fa-angle-right mr-1.5 text-slate-600"></i>ফটো গ্যালারি</a></li>
                         <li><a href="{{ route('videos') }}" class="hover:text-amber-300 transition flex items-center"><i class="fa-solid fa-angle-right mr-1.5 text-slate-600"></i>ভিডিও গ্যালারি</a></li>
+                        <li><a href="{{ route('welcome.card') }}" class="hover:text-amber-300 transition flex items-center"><i class="fa-solid fa-award mr-1.5 text-amber-400"></i>অভিনন্দন ও স্বাগতম কার্ড</a></li>
                         <li><a href="{{ !empty($siteSettings['news_link']) ? $siteSettings['news_link'] : 'https://bnews24.com/?p=40163' }}" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition flex items-center"><i class="fa-solid fa-newspaper mr-1.5 text-amber-400"></i>সারা দেশের খবর</a></li>
                         <li><a href="{{ route('contact') }}" class="hover:text-amber-300 transition flex items-center"><i class="fa-solid fa-angle-right mr-1.5 text-slate-600"></i>যোগাযোগ ও কেন্দ্রীয় কার্যালয়</a></li>
                     </ul>
