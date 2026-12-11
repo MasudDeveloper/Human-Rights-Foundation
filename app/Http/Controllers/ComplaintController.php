@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Accused;
 use App\Models\Complaint;
+use App\Models\Setting;
 use App\Models\Witness;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -98,7 +99,7 @@ class ComplaintController extends Controller
             'signature' => $request->signature ?? $user->name,
             'status' => 'pending',
             'pdf_url' => $pdfUrl,
-            'payment_amount' => $request->payment_amount ?? '250',
+            'payment_amount' => $request->payment_amount ?? Setting::get('complaint_fee', '250'),
             'payment_gateway' => $request->payment_gateway,
             'payment_number' => $request->payment_number,
             'transaction_id' => $request->transaction_id,

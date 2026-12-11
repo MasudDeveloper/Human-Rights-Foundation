@@ -15,7 +15,7 @@
             </div>
             <div class="flex items-center space-x-2 bg-blue-50 border border-blue-200 px-3.5 py-2 rounded-xl text-blue-900 text-xs">
                 <i class="fa-solid fa-id-card text-blue-600 text-sm"></i>
-                <span>নিবন্ধন ফি: <strong>৳২৫০ টাকা</strong></span>
+                <span>নিবন্ধন ফি: <strong>৳{{ $siteSettings['member_fee'] ?? '250' }} টাকা</strong></span>
             </div>
         </div>
 
@@ -302,10 +302,20 @@
 
                 <div class="bg-white/80 p-4 rounded-xl border border-blue-200/60 mb-5 text-xs text-slate-700">
                     <p class="font-bold text-blue-900">পেমেন্ট নির্দেশনা:</p>
-                    <p class="mt-0.5">নিবন্ধন ফি <strong>৳২৫০ টাকা</strong> নিচের নম্বরে সেন্ড মানি করুন:</p>
+                    <p class="mt-0.5">নিবন্ধন ফি <strong>৳{{ $siteSettings['member_fee'] ?? '250' }} টাকা</strong> নিচের নম্বরে সেন্ড মানি করুন:</p>
                     <div class="flex flex-wrap gap-2 pt-2 font-mono">
-                        <span class="bg-pink-100 text-pink-800 px-3 py-1 rounded-lg font-bold border border-pink-200">বিকাশ: 01758343597</span>
-                        <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-lg font-bold border border-orange-200">নগদ: 01758343597</span>
+                        @if(!empty($siteSettings['payment_bkash_number']))
+                            <span class="bg-pink-100 text-pink-800 px-3 py-1 rounded-lg font-bold border border-pink-200">বিকাশ: {{ $siteSettings['payment_bkash_number'] }}</span>
+                        @endif
+                        @if(!empty($siteSettings['payment_nagad_number']))
+                            <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-lg font-bold border border-orange-200">নগদ: {{ $siteSettings['payment_nagad_number'] }}</span>
+                        @endif
+                        @if(!empty($siteSettings['payment_rocket_number']))
+                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-lg font-bold border border-purple-200">রকেট: {{ $siteSettings['payment_rocket_number'] }}</span>
+                        @endif
+                        @if(!empty($siteSettings['payment_upay_number']))
+                            <span class="bg-teal-100 text-teal-800 px-3 py-1 rounded-lg font-bold border border-teal-200">উপায়: {{ $siteSettings['payment_upay_number'] }}</span>
+                        @endif
                     </div>
                 </div>
 

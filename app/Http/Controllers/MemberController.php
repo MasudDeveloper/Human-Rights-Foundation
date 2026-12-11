@@ -155,7 +155,7 @@ class MemberController extends Controller
             'reference_post' => $request->reference_post ?? '',
             'signature' => $request->signature ?? $request->bangla_name,
             'status' => 'pending',
-            'payment_amount' => $request->payment_amount ?? '250',
+            'payment_amount' => $request->payment_amount ?? Setting::get('member_fee', '250'),
             'payment_gateway' => $request->payment_gateway,
             'payment_number' => $request->payment_number,
             'transaction_id' => $request->transaction_id,

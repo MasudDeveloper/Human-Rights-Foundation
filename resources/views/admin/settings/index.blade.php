@@ -47,6 +47,10 @@
                 <i class="fa-solid fa-headset text-emerald-600"></i>
                 <span>যোগাযোগ ও অফিস ঠিকানা</span>
             </button>
+            <button type="button" @click="currentTab = 'payment'" :class="currentTab === 'payment' ? 'border-b-2 border-amber-500 text-slate-900 bg-white font-bold shadow-sm' : 'text-slate-500 hover:text-slate-800'" class="px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-t-2xl text-xs flex items-center space-x-2 transition whitespace-nowrap flex-shrink-0">
+                <i class="fa-solid fa-money-bill-wave text-rose-600"></i>
+                <span>পেমেন্ট ও ফি</span>
+            </button>
         </div>
 
         <form method="POST" action="{{ route('admin.settings.post') }}" enctype="multipart/form-data" class="p-4 sm:p-8 space-y-6 text-xs">
@@ -326,6 +330,66 @@
                     <span class="text-[10px] text-slate-500 mt-1 block">
                         ★ ওয়েবসাইটের হেডার মেনু ও মোবাইল মেনুতে <strong>"সারা দেশের খবর"</strong> লিংকে ক্লিক করলে এই ঠিকানায় নিয়ে যাবে (যেমন: https://bnews24.com/?p=40163)।
                     </span>
+                </div>
+
+            </div>
+
+
+            <!-- ================= TAB 4: PAYMENT & FEES ================= -->
+            <div x-show="currentTab === 'payment'" x-cloak class="space-y-6">
+
+                <div class="p-4 rounded-2xl bg-rose-50/60 border border-rose-200 text-xs text-slate-700 flex items-start space-x-3">
+                    <i class="fa-solid fa-wallet text-rose-600 text-base mt-0.5 flex-shrink-0"></i>
+                    <div>
+                        <strong class="text-slate-900 block">পেমেন্ট নম্বর ও প্রসেসিং ফি নিয়ন্ত্রণ:</strong>
+                        <p class="text-[11px] text-slate-600 mt-0.5">
+                            এখানে সেট করা বিকাশ, নগদ, রকেট, উপায় নম্বর এবং ফি-এর পরিমাণ সরাসরি <strong>অভিযোগ দাখিল</strong> ও <strong>সদস্য আবেদন</strong> ফরমে প্রদর্শিত হবে। কোনো মাধ্যম বন্ধ রাখতে চাইলে তার ঘরটি খালি রাখুন।
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Payment Numbers -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-pink-700 mb-1">বিকাশ নম্বর (bKash)</label>
+                        <input type="text" name="payment_bkash_number" value="{{ old('payment_bkash_number', $siteSettings['payment_bkash_number'] ?? '01758343597') }}" placeholder="01XXXXXXXXX"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 font-mono font-bold text-xs focus:ring-2 focus:ring-pink-500 bg-white">
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-orange-700 mb-1">নগদ নম্বর (Nagad)</label>
+                        <input type="text" name="payment_nagad_number" value="{{ old('payment_nagad_number', $siteSettings['payment_nagad_number'] ?? '01758343597') }}" placeholder="01XXXXXXXXX"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 font-mono font-bold text-xs focus:ring-2 focus:ring-orange-500 bg-white">
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-purple-700 mb-1">রকেট নম্বর (Rocket)</label>
+                        <input type="text" name="payment_rocket_number" value="{{ old('payment_rocket_number', $siteSettings['payment_rocket_number'] ?? '01758343597') }}" placeholder="01XXXXXXXXX"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-purple-200 font-mono font-bold text-xs focus:ring-2 focus:ring-purple-500 bg-white">
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-teal-700 mb-1">উপায় নম্বর (Upay - ঐচ্ছিক)</label>
+                        <input type="text" name="payment_upay_number" value="{{ old('payment_upay_number', $siteSettings['payment_upay_number'] ?? '') }}" placeholder="খালি রাখলে দেখাবে না"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 font-mono font-bold text-xs focus:ring-2 focus:ring-teal-500 bg-white">
+                    </div>
+                </div>
+
+                <!-- Fee Amounts -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+                    <div>
+                        <label class="block font-bold text-slate-800 mb-1">অভিযোগ প্রসেসিং ফি (টাকা) <span class="text-rose-500">*</span></label>
+                        <input type="number" name="complaint_fee" value="{{ old('complaint_fee', $siteSettings['complaint_fee'] ?? '250') }}" required min="0"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono font-bold text-xs focus:ring-2 focus:ring-slate-900 bg-white">
+                        <span class="text-[10px] text-slate-400 mt-1 block">অভিযোগ দাখিল ফরমে প্রদর্শিত ও সংরক্ষিত হবে</span>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-slate-800 mb-1">সদস্য নিবন্ধন ফি (টাকা) <span class="text-rose-500">*</span></label>
+                        <input type="number" name="member_fee" value="{{ old('member_fee', $siteSettings['member_fee'] ?? '250') }}" required min="0"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono font-bold text-xs focus:ring-2 focus:ring-slate-900 bg-white">
+                        <span class="text-[10px] text-slate-400 mt-1 block">সদস্য আবেদন ফরমে প্রদর্শিত ও সংরক্ষিত হবে</span>
+                    </div>
                 </div>
 
             </div>
