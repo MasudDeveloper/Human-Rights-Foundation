@@ -53,7 +53,7 @@
             </button>
         </div>
 
-        <form method="POST" action="{{ route('admin.settings.post') }}" enctype="multipart/form-data" class="p-4 sm:p-8 space-y-6 text-xs">
+        <form method="POST" action="{{ route('admin.settings.post') }}" enctype="multipart/form-data" novalidate class="p-4 sm:p-8 space-y-6 text-xs">
             @csrf
             <input type="hidden" name="tab" :value="currentTab">
 
